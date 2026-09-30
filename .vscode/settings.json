@@ -1,0 +1,29 @@
+{
+	// Python 解释器：指向项目内的虚拟环境
+	"python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+
+	// 保存时自动格式化
+	"editor.formatOnSave": true,
+
+	// 保存时自动整理 import
+	"[python]": {
+		"editor.codeActionsOnSave": {
+			"source.organizeImports": true
+		}
+	},
+
+	// 代码行宽，和 black 默认一致
+	"editor.rulers": [88],
+
+	// 启用 pytest
+	"python.testing.pytestEnabled": true,
+	"python.testing.pytestArgs": ["tests"],
+
+	// 启用 flake8（后面会装）
+	"python.linting.enabled": true,
+	"python.linting.flake8Enabled": true,
+	"python.linting.pylintEnabled": false,
+
+	// 终端自动激活虚拟环境
+	"python.terminal.activateEnvironment": true
+}

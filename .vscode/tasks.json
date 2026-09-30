@@ -1,0 +1,24 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Unit Tests",
+			"type": "shell",
+			"command": "${workspaceFolder}/.venv/bin/pytest tests/unit/ -m unit -v",
+			"group": { "kind": "test", "isDefault": true },
+			"presentation": { "reveal": "always" }
+		},
+		{
+			"label": "Run All Tests (no eval)",
+			"type": "shell",
+			"command": "${workspaceFolder}/.venv/bin/pytest -v",
+			"group": "test"
+		},
+		{
+			"label": "Run Offline Evals",
+			"type": "shell",
+			"command": "${workspaceFolder}/.venv/bin/pytest tests/evals/ -m eval -v",
+			"group": "test"
+		}
+	]
+}
