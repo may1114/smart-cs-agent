@@ -3,6 +3,8 @@
 全局配置管理。
 所有配置项通过环境变量或 .env 文件注入，代码中统一通过 settings 对象访问。
 """
+
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -10,10 +12,13 @@ class Settings(BaseSettings):
     """应用配置，字段名自动映射到环境变量（大小写不敏感）。"""
 
     # ---- LLM ----
-    openai_api_key: str
+    openai_api_key: SecretStr = SecretStr("")
     llm_model: str = "gpt-4o-mini"
     llm_base_url: str = ""
+
     judge_model: str = "gpt-4o"
+    judge_api_key: SecretStr = SecretStr("")
+    judge_base_url: str = ""
 
     # ---- LangSmith ----
     langsmith_tracing: bool = True
@@ -37,8 +42,8 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
-        case_sensitive=False,   # OPENAI_API_KEY 和 openai_api_key 都能匹配
-        extra="ignore",         # .env 里多出来的变量不报错
+        case_sensitive=False,  # OPENAI_API_KEY 和 openai_api_key 都能匹配
+        extra="ignore",  # .env 里多出来的变量不报错
     )
 
 

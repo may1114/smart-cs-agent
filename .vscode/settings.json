@@ -7,10 +7,15 @@
 
 	// 保存时自动整理 import
 	"[python]": {
+		"editor.defaultFormatter": "charliermarsh.ruff",
 		"editor.codeActionsOnSave": {
-			"source.organizeImports": true
+			"source.organizeImports.ruff": "explicit",
+			"source.fixAll.ruff": "explicit"
 		}
 	},
+
+	// ===== 类型检查（建议加，比 lint 更早发现问题）=====
+	"python.analysis.typeCheckingMode": "basic",
 
 	// 代码行宽，和 black 默认一致
 	"editor.rulers": [88],
@@ -20,9 +25,6 @@
 	"python.testing.pytestArgs": ["tests"],
 
 	// 启用 flake8（后面会装）
-	"python.linting.enabled": true,
-	"python.linting.flake8Enabled": true,
-	"python.linting.pylintEnabled": false,
 
 	// 终端自动激活虚拟环境
 	"python.terminal.activateEnvironment": true

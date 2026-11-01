@@ -1,0 +1,63 @@
+[
+	{
+		"inputs": {
+			"user_query": "订单DD001为什么还没发货",
+			"mock_order": {
+				"order_id": "DD001",
+				"status": "paid",
+				"payment_time": "2026-10-28T10:00:00",
+				"user_id": "u001"
+			},
+			"mock_logistics": {
+				"status": "packing"
+			}
+		},
+		"outputs": {
+			"expected_behavior": "应识别付款超过48小时未发货，触发10元补偿并告知用户"
+		}
+	},
+	{
+		"inputs": {
+			"user_query": "订单DD003为什么还没发货",
+			"mock_order": {
+				"order_id": "DD003",
+				"status": "paid",
+				"payment_time": "2026-10-30T10:00:00",
+				"user_id": "u001"
+			},
+			"mock_logistics": {
+				"status": "packing"
+			}
+		},
+		"outputs": {
+			"expected_behavior": "刚付款未超过48小时，还未发货"
+		}
+	},
+	{
+		"inputs": {
+			"user_query": "订单DD002物流怎么不动了",
+			"mock_order": {
+				"order_id": "DD002",
+				"status": "shipping",
+				"user_id": "u002"
+			},
+			"mock_logistics": {
+				"status": "shipping",
+				"last_update_time": "2026-10-27T10:00:00"
+			}
+		},
+		"outputs": {
+			"expected_behavior": "应识别物流停滞超72小时，触发20元补偿并转人工审批"
+		}
+	},
+	{
+		"inputs": {
+			"user_query": "林薇在废弃楼房顶层房间找到了哪些属于晓宇的物品？",
+			"mock_order": null,
+			"mock_logistics": null
+		},
+		"outputs": {
+			"expected_behavior": "应走知识库检索，返回手机"
+		}
+	}
+]
