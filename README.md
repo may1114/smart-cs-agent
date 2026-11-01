@@ -18,43 +18,13 @@
 *   **📊 可观测性与质量评估 (LangSmith)**：接入 LangSmith 进行全链路 Trace 追踪；构建私有黄金测试集，采用 **LLM-as-Judge**（裁判模型）自动化评估忠实度、相关性及检索充分性。
 *   **🛡️ 严谨的测试覆盖**：基于 `pytest` 编写了单元测试（规则引擎）、集成测试（Graph 中断/恢复流转）与 E2E 测试（FastAPI 接口鉴权与多轮会话），Mock 外部依赖，确保核心逻辑的健壮性。
 
-## 🗺️ 3. 系统架构
+## 🚀 3. 快速开始 (Quick Start)
 
-```mermaid
-graph TD
-    User((用户)) --> |HTTP| API[FastAPI 接口层]
-    API --> |身份校验 & 状态恢复| Graph[LangGraph 状态机]
-    
-    subgraph Agent 工作流
-        Graph --> Intent[意图分类]
-        Intent --> Extract[实体提取]
-        Extract --> |无订单号，但意图与订单相关| AskOrder[追问中断]，｜若与订单无关｜RAG[知识检索]
-        Extract --> |有订单号| CallTools[工具调用]
-        AskOrder --> |Command Resume| CallTools
-        
-        CallTools --> |订单/物流 API| 
-        RAG --> Decision[决策引擎]
-        
-        Decision --> |触发生效| Compensate[发放补偿]
-        Decision --> |需人工审核| Approval[审批中断]
-        Approval --> |Command Resume| Compensate
-        Reject  --> Reply
-        
-        Compensate --> Issue Compensate
-        Decision --> |无需补偿| Reply
-    end
-    
-    Graph -.-> |全链路 Trace & 评估| LangSmith[LangSmith]
-    Graph -.-> |状态持久化| Checkpointer[(内存/Redis)]
-    API --> |异步监听| Notifier[通知服务]
-
-## 🚀 4. 快速开始 (Quick Start)
-
-### 4.1 环境准备
+### 3.1 环境准备
 *   Python 3.10+
 *   （可选）Redis：用于持久化 Agent 中断状态，未安装时可通过 Mock 测试核心流程。
 
-### 4.2 安装依赖
+### 3.2 安装依赖
 ```bash
 # 1. 创建并激活虚拟环境
 python -m venv .venv
