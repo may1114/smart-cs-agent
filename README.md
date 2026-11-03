@@ -83,7 +83,7 @@ graph TD
 ### 3. RAG 与 Agent 评估体系 (Evaluation)
 借助 **LangSmith** 平台， 本项目搭建了完整的自动化评估与回归测试体系。测试集（Dataset）覆盖了常规问答、业务查询、多轮对话等多种场景，目前通过裁判大模型（LLM-as-Judge）主要评估以下指标：
 *   **Faithfulness (忠实度)**：回答是否严格基于上下文，有无幻觉。
-*   **Answer Relevance (相关性)**：回答是否正面回应用户的诉求。
+*   **Answer Relevance (相关性)**：回答是否正面回应用户的诉求，回答与问题的相关性。
 *   **Context Sufficiency (检索充分性)**：召回的文档是否足以支撑回答。
 
 ![LangSmith 评估指标](images/langsmith_eval.png)
