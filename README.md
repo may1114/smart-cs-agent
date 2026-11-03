@@ -86,6 +86,8 @@ graph TD
 *   **Answer Relevance (相关性)**：回答是否正面回应用户的诉求。
 *   **Context Sufficiency (检索充分性)**：召回的文档是否足以支撑回答。
 
+![LangSmith 评估指标](images/langsmith_eval.png)
+
 **📝 当前基线实验分析与优化路线**：
 *   **数据分析**：从 LangSmith 实验看板可见，当前基线版本的 `context_sufficiency` 得分约为 0.5，且延迟（Latency）集中在 20s 左右。
 *   **痛点定位**：通过追踪单条 Trace 发现，部分长文本切分过碎（Chunk=512），且还有脏数据，导致核心语义被截断，拉低了充分性得分。
