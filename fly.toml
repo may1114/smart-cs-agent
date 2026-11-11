@@ -1,0 +1,30 @@
+# fly.toml app configuration file generated for smart-cs-agent on 2026-11-06T15:22:54+08:00
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'smart-cs-agent'
+primary_region = 'sin'
+
+[build]
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
+
+[[vm]]
+  memory = '512mb'
+  cpus = 1
+  memory_mb = 512
+
+[env]
+  LLM_MODEL = "qwen3.7-plus"
+  LLM_BASE_URL = "https://ws-90br14ibtdafewrm.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+  JUDGE_MODEL = "qwen3.7-plus"
+  JUDGE_BASE_URL="https://ws-90br14ibtdafewrm.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+  LANGSMITH_PROJECT = "smart-cs-agent"
+  LANGSMITH_ENDPOINT = "https://api.smith.langchain.com"
+  LANGSMITH_TRACING = "true"

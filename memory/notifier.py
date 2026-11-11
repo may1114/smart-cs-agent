@@ -19,11 +19,12 @@
     可以水平扩展，多个实例通过 Redis 锁避免重复处理。
 """
 
+import asyncio
 import logging
 import signal
 import time
 
-from langgraph.checkpoint.redis import RedisSaver
+from langgraph.checkpoint.redis.aio import AsyncRedisSaver
 
 from memory.checkpointer import (
     list_active_threads,
@@ -98,7 +99,7 @@ class InterruptNotifier:
         # 已处理过的 thread_id 集合，避免重复推送
         self._seen_threads: set[str] = set()
         # LangGraph 的 checkpointer（用于读取图状态）
-        self._checkpointer: RedisSaver | None = None
+        self._checkpointer: AsyncRedisSaver | None = None
 
     def _init_checkpointer(self):
         """初始化 Checkpointer（延迟加载）。"""
@@ -106,7 +107,7 @@ class InterruptNotifier:
 
         self._checkpointer = get_checkpointer()
 
-    def _check_thread_interrupts(self, thread_id: str) -> None:
+    async def _check_thread_interrupts(self, thread_id: str) -> None:
         """
         检查单个会话是否有新的 interrupt。
 
@@ -119,11 +120,11 @@ class InterruptNotifier:
         """
         try:
             config = {"configurable": {"thread_id": thread_id}}
-            if isinstance(self._checkpointer, RedisSaver):
-                state = self._checkpointer.get_tuple(config)
+            if isinstance(self._checkpointer, AsyncRedisSaver):
+                state = await self._checkpointer.aget_tuple(config)
                 if state is None:
                     # thread 已不存在（被清理），从活跃列表移除
-                    unregister_active_thread(thread_id)
+                    await unregister_active_thread(thread_id)
                     return
                 # state.next 是接下来要执行的节点列表
                 # 非空表示图处于"暂停"状态（通常是 interrupt）
@@ -151,7 +152,7 @@ class InterruptNotifier:
                         }
 
                         # 写入待办表
-                        write_pending_approval(thread_id, pending_data)
+                        await write_pending_approval(thread_id, pending_data)
 
                         # 推送通知
                         send_wecom_notification(pending_data)
@@ -162,11 +163,11 @@ class InterruptNotifier:
         except Exception as e:
             logger.exception(f"检查会话 {thread_id} 时出错: {e}")
 
-    def _poll_once(self) -> None:
+    async def _poll_once(self) -> None:
         """
         单次轮询：检查所有活跃会话。
         """
-        threads = list_active_threads()
+        threads = await list_active_threads()
         if threads is not None:
             for thread_id in threads:
                 # 已处理过且仍在 interrupt 状态，跳过
@@ -174,7 +175,7 @@ class InterruptNotifier:
                 if thread_id in self._seen_threads:
                     continue
 
-                self._check_thread_interrupts(thread_id)
+                await self._check_thread_interrupts(thread_id)
 
     def start(self) -> None:
         """
@@ -189,7 +190,7 @@ class InterruptNotifier:
         self._init_checkpointer()
         while self.running:
             try:
-                self._poll_once()
+                asyncio.run(self._poll_once())
             except Exception as e:
                 logger.error(f"轮询异常: {e}", exc_info=True)
 

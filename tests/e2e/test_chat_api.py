@@ -8,7 +8,7 @@ from datetime import datetime, timedelta
 import pytest
 from langchain_core.messages import AIMessage
 
-from core.structure_data import ExtractEntity, Intent
+from core.structure_data import Intent
 
 
 @pytest.mark.e2e
@@ -29,7 +29,6 @@ class TestChatAPI:
         mock_e2e_llms["classify"].invoke.return_value = Intent(
             intent="general", urgency="low"
         )
-        mock_e2e_llms["extract"].invoke.return_value = ExtractEntity(id=None)
         mock_e2e_llms["reply"].invoke.return_value = AIMessage(
             content="你好，有什么可以帮您？"
         )
@@ -48,7 +47,6 @@ class TestChatAPI:
         mock_e2e_llms["classify"].invoke.return_value = Intent(
             intent="general", urgency="low"
         )
-        mock_e2e_llms["extract"].invoke.return_value = ExtractEntity(id=None)
         mock_e2e_llms["reply"].invoke.return_value = AIMessage(content="测试回复")
 
         resp1 = test_client.post(
@@ -63,6 +61,37 @@ class TestChatAPI:
         assert resp1.json()["thread_id"] == "user_001"
         assert resp2.json()["thread_id"] == "user_002"
 
+    def test_inquiry_order(self, test_client, mock_e2e_llms):
+        """
+        核心场景：用户问订单为何没有发货，问的时候给出订单号
+        """
+        # 模拟后续工具调用的返回
+        thread_id = "e2e_interrupt_thread"
+        mock_e2e_llms["classify"].invoke.return_value = Intent(
+            intent="order_inquiry", urgency="high"
+        )
+        # mock_e2e_llms["extract"].invoke.return_value = ExtractEntity(id=None)
+
+        resp = test_client.post(
+            "/chat",
+            json={"message": "我的订单DD0001怎么还没发货", "thread_id": thread_id},
+        )
+        pay_time = (datetime.now() - timedelta(hours=24)).isoformat()
+        mock_e2e_llms["order"].invoke.return_value = {
+            "status": "paid",
+            "order_id": "DD001",
+            "paid_at": pay_time,
+        }
+        mock_e2e_llms["logi"].invoke.return_value = {"status": "packing"}
+        mock_e2e_llms["reply"].invoke.return_value = AIMessage(
+            content="您的订单正在处理中。"
+        )
+        assert resp.status_code == 200
+        data2 = resp.json()
+        print(data2)
+        assert data2["interrupted"] is False
+        assert "您的订单正在处理中" in data2["answer"]
+
     def test_interrupt_and_resume_via_http(self, test_client, mock_e2e_llms):
         """
         核心场景：通过 HTTP 请求触发中断，再通过 HTTP 恢复。
@@ -73,7 +102,7 @@ class TestChatAPI:
         mock_e2e_llms["classify"].invoke.return_value = Intent(
             intent="order_inquiry", urgency="high"
         )
-        mock_e2e_llms["extract"].invoke.return_value = ExtractEntity(id=None)
+        # mock_e2e_llms["extract"].invoke.return_value = ExtractEntity(id=None)
 
         resp1 = test_client.post(
             "/chat", json={"message": "我的订单怎么还没发货", "thread_id": thread_id}
@@ -96,7 +125,7 @@ class TestChatAPI:
             "order_id": "DD001",
             "paid_at": pay_time,
         }
-        mock_e2e_llms["logi"].invoke.return_value = {"status":"packing"}
+        mock_e2e_llms["logi"].invoke.return_value = {"status": "packing"}
         mock_e2e_llms["reply"].invoke.return_value = AIMessage(
             content="您的订单正在处理中。"
         )

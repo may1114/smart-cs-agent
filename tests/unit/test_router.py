@@ -15,7 +15,6 @@ class TestRouterAfterExtract:
             (IntentType.logistics, "DD001", "call_tools"),
             (IntentType.refund, "DD001", "call_tools"),
             (IntentType.refund, None, "retrieve_knowledge"),
-            (IntentType.product, None, "retrieve_knowledge"),
             (IntentType.general, None, "retrieve_knowledge"),
         ],
     )

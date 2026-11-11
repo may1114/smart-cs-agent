@@ -12,15 +12,15 @@ from pathlib import Path
 
 from llama_index.core import (
     Settings,
-    SimpleDirectoryReader,
     StorageContext,
     VectorStoreIndex,
 )
 from llama_index.core.node_parser import SentenceSplitter
 from llama_index.core.schema import BaseNode, Document
 from llama_index.embeddings.openai import OpenAIEmbedding
-from llama_index.readers.file import PyMuPDFReader
 from llama_index.vector_stores.chroma import ChromaVectorStore
+
+from config.settings import settings
 
 logger = logging.getLogger(__name__)
 # 配置路径
@@ -36,6 +36,27 @@ EMBED_MODEL_NAME = "BAAI/bge-small-zh-v1.5"
 
 CHUNK_SIZE = 512
 CHUNK_OVERLAP = 64
+
+import string
+
+
+def is_garbage_text(text: str) -> bool:
+    """检测文本是否包含大量乱码/非自然语言字符"""
+    if not text.strip():
+        return True
+
+    # 统计正常字符（中英文、数字、标点）的比例
+    valid_chars = set(string.printable + string.punctuation + "，。！？：；（）“”‘’、")
+    normal_char_count = 0
+    for char in text:
+        # 如果是中文，或者英文/数字/常规标点，算作正常
+        if "\u4e00" <= char <= "\u9fff" or char in valid_chars:
+            normal_char_count += 1
+
+    # 如果正常字符比例低于 70%，判定为乱码
+    if (normal_char_count / len(text)) < 0.7:
+        return True
+    return False
 
 
 def build_index():
@@ -100,29 +121,13 @@ def build_index():
     return _split_doc(documents)
 
 
-def _read_with_simple_director_reader():
-    documents = SimpleDirectoryReader(
-        input_dir=KNOWLEDGE_BASE_DIR,
-        required_exts=[".pdf"],
-        recursive=True,
-        file_extractor={".pdf": PyMuPDFReader()},
-    ).load_data()
-    logger.info(f"加载PDF文档完成，共{len(documents)}个文档")
-    for doc in documents:
-        logger.info(f"\n文件: {doc.metadata.get('file_name')}")
-        logger.info(f"Document.text 长度: {len(doc.text)}")
-        logger.info(f"前 200 字符: {doc.text[:200]!r}")
-    # logger.info(f"查看documents:{documents[0].get_content()}")
-    return documents
-
-
 def _split_doc(documents: list[Document]):
     # 设置全局embedding模型  qwen3.7-text-embedding  text-embedding-v4
 
     Settings.embed_model = OpenAIEmbedding(
         model_name="text-embedding-v4",
-        api_key="sk-ws-H.PRHDPLI.PfQJ.MEUCIEjD6_KdUZWyccHjoufMJbNb2WKJBwnihx9fO3uvtGQgAiEA1zugtfmr0V1ZngjI-9uqs1I0dQFIbFU1bpO4jzoZ47E",
-        api_base="https://ws-90br14ibtdafewrm.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+        api_key=settings.openai_api_key.get_secret_value(),
+        api_base=settings.llm_base_url,
         embed_batch_size=10,
     )
 
@@ -139,17 +144,20 @@ def _split_doc(documents: list[Document]):
         paragraph_separator="\n\n",
         secondary_chunking_regex="[^,.;。？！]+[,.;。？！]?",
     )
+    clean_nodes = []
     nodes = spliters.get_nodes_from_documents(documents)
-    # logger.info(f"node[100]的content:{nodes[100].get_content()}")
-    logger.info(f"分块完成，共{len(nodes)}个节点")
+    for node in nodes:
+        if not is_garbage_text(node.get_content()):
+            clean_nodes.append(node)
+        else:
+            logger.warning(f"过滤掉疑似乱码块: {node.get_content()[:50]}...")
+    logger.info(f"分块完成，共{len(nodes)}个节点, 过滤后{len(clean_nodes)}个节点")
     logger.info("=" * 60)
-    logger.info(f"节点总数: {len(nodes)}")
+    logger.info(f"节点总数: {len(clean_nodes)}")
     # _logger_nodes(nodes)
     logger.info("=" * 60)
-    return _embedding_doc(nodes)
+    return _embedding_doc(clean_nodes)
 
-
-def _logger_nodes(nodes: list[BaseNode]):
     for i in [0, 1, 100, 500]:
         if i < len(nodes):
             content = nodes[i].get_content()
@@ -185,9 +193,22 @@ def _embedding_doc(node_list: list[BaseNode]):
     return index
 
 
+def clear_db():
+    import chromadb
+
+    client = chromadb.PersistentClient(CHROME_DB_DIR)
+    try:
+        # 直接删除整个集合（也就是清空所有向量数据）
+        client.delete_collection(name=CHROME_COLLECTION_NAME)
+        print("✅ 脏数据已全部清空！")
+    except Exception as e:
+        print(f"清空失败: {e}")
+
+
 if __name__ == "__main__":
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s [%(levelname)s] %(message)s",
     )
+    # clear_db()
     build_index()

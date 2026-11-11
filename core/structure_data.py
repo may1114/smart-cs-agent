@@ -22,7 +22,6 @@ class Order(BaseModel):
 
 
 class IntentType(str, Enum):
-    product = "product"
     order_inquiry = "order_inquiry"
     refund = "refund"
     logistics = "logistics"

@@ -38,6 +38,7 @@ def _get_graph():
     global _graph
     if _graph is None:
         checkpointer = get_checkpointer()
+
         _graph = build_graph().compile(checkpointer=checkpointer)
     return _graph
 
@@ -142,7 +143,7 @@ async def chat_endpoint(req: ChatRequest):
     try:
         state = await graph.aget_state(config)
         # state.next 非空 → 图之前被 interrupt 中断，需要恢复
-        if state.next:
+        if state.next and any(task.interrupts for task in state.tasks):
             is_resume = True
             logger.info(f"检测到中断状态，使用 Command(resume) 恢复: {state.next}")
     except Exception as e:
@@ -150,7 +151,7 @@ async def chat_endpoint(req: ChatRequest):
         logger.debug(f"获取 state 失败（可能是新对话）: {e}")
 
     # ---- 注册活跃会话（供 notifier 监听）----
-    register_active_thread(thread_id)
+    await register_active_thread(thread_id)
 
     # ---- 执行图 ----
     try:
@@ -163,37 +164,26 @@ async def chat_endpoint(req: ChatRequest):
     run_tree = get_current_run_tree()
     run_id = str(run_tree.id) if run_tree else ""
 
-    # ---- 判断图是否又进入了新的中断 ----
-    interrupted = False
-    try:
-        state = await graph.aget_state(config)
-        interrupted = bool(state.next)
-    except Exception:
-        pass
-
-    # ---- 构造响应 ----
+    # ---- 判断图是否又进入了新的中断 ---
     # 如果是 interrupt，answer 用追问 payload 里的 question
-    if interrupted:
-        try:
-            state = await graph.aget_state(config)
-            # 从 pending task 的 interrupt 中取 question
-            for task in state.tasks:
-                for intr in task.interrupts:
-                    payload = intr.value
-                    if (
-                        isinstance(payload, dict)
-                        and "question" in payload
-                        and payload.get("type") == "need_order_id"
-                    ):
-                        return ChatResponse(
-                            answer=payload["question"],
-                            thread_id=thread_id,
-                            run_id=run_id,
-                            needs_human=False,
-                            interrupted=True,
-                        )
-        except Exception as e:
-            logger.error(f"提取 interrupt payload 失败: {e}")
+    if result.get("__interrupt__"):
+        # 提取中断的 payload
+        interrupt_obj = result["__interrupt__"][0]
+        payload = (
+            interrupt_obj.value if hasattr(interrupt_obj, "value") else interrupt_obj
+        )
+        if (
+            isinstance(payload, dict)
+            and "question" in payload
+            and payload.get("type") == "need_order_id"
+        ):
+            return ChatResponse(
+                answer=payload["question"],
+                thread_id=thread_id,
+                run_id=run_id,
+                needs_human=False,
+                interrupted=True,
+            )
 
     return ChatResponse(
         answer=result.get("final_answer", "抱歉，我暂时无法处理您的问题。"),

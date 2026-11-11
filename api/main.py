@@ -19,6 +19,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from config.settings import settings
+from memory.checkpointer import get_checkpointer, get_redis_client
 
 # ============================================================
 # 关键：把配置写入 os.environ
@@ -58,9 +59,11 @@ async def lifespan(app: FastAPI):
 
     # 预热：初始化 Redis 连接（避免首个请求慢）
     try:
-        from memory.checkpointer import get_redis_client
+        client = get_redis_client()
+        await client.ping()
+        checkpointer = get_checkpointer()
+        await checkpointer.setup()
 
-        get_redis_client()
         logger.info("Redis 连接预热完成")
     except Exception as e:
         logger.error(f"Redis 连接失败: {e}")
@@ -99,7 +102,8 @@ app = FastAPI(
 # 生产环境应把 allow_origins 改成具体的前端域名
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # 开发环境用 *，生产改具体域名
+    # 允许的源：本地开发用 localhost:3000
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -149,10 +153,9 @@ async def ready():
     就绪检查，供 K8s readiness probe 使用。
     检查关键依赖（Redis）是否可用。
     """
-    from memory.checkpointer import get_redis_client
 
     try:
-        get_redis_client().ping()
+        await get_redis_client().ping()
         return {"status": "ready"}
     except Exception as e:
         return JSONResponse(
