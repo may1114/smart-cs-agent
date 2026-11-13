@@ -1,14 +1,17 @@
+from langchain_core.runnables import RunnableConfig
+
 from core.state import AgentState
 from tools.ticket_tools import create_ticket
 
 
-def escalate_to_human(state: AgentState) -> dict:
+def escalate_to_human(state: AgentState, config: RunnableConfig) -> dict:
+    thread_id = config.get("configurable", {}).get("thread_id")
     ticket = create_ticket.invoke(
         {
-            "title": state.get("user_query"),
-            "type": "人工客服",
             "order_id": state.get("order_id"),
-            "order_info": state.get("order_info"),
+            "thread_id": thread_id,
+            "reason": f"用户问题:{state.get('user_query')},没有解决",
+            "amount": 0,
         }
     )
     if "error" in ticket:

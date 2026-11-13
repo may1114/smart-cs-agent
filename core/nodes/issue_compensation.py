@@ -33,7 +33,6 @@ def issue_compensation(state: AgentState) -> dict:
         return {
             "compensation_result": result,
             "needs_human": True,
-            "final_answer": None,  # 交给 generate_reply 统一生成
         }
 
     return {

@@ -14,10 +14,12 @@ import logging
 import os
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from langgraph.checkpoint.redis.aio import AsyncRedisSaver
 
+from api.ws_manager import connect_websocket, disconnect_websocket
 from config.settings import settings
 from memory.checkpointer import get_checkpointer, get_redis_client
 
@@ -61,8 +63,10 @@ async def lifespan(app: FastAPI):
     try:
         client = get_redis_client()
         await client.ping()
+        logger.info("Redist client ping....")
         checkpointer = get_checkpointer()
-        await checkpointer.setup()
+        if isinstance(checkpointer, AsyncRedisSaver):
+            await checkpointer.setup()
 
         logger.info("Redis 连接预热完成")
     except Exception as e:
@@ -81,8 +85,30 @@ async def lifespan(app: FastAPI):
 
     yield  # ← 应用运行期间
 
-    logger.info("服务关闭中...")
+    logger.info("服务正在关闭，清理资源...")
     # 关闭时的清理（如需要）
+    try:
+        from memory.checkpointer import get_redis_client
+
+        # 关闭你自定义的 redis 连接池
+        client = get_redis_client()
+        if hasattr(client, "close"):
+            await client.close()
+            await client.wait_closed()
+        logger.info("✅ Redis 连接池已关闭")
+    except Exception as e:
+        logger.error(f"关闭 Redis 出错: {e}")
+
+    try:
+        from memory.checkpointer import get_checkpointer
+
+        checkpointer = get_checkpointer()
+        # 关闭 LangGraph 的 AsyncRedisSaver 连接
+        if hasattr(checkpointer, "_redis") and checkpointer._redis:
+            await checkpointer._redis.close()
+        logger.info("✅ LangGraph Checkpointer 已关闭")
+    except Exception:
+        pass
 
 
 # ============================================================
@@ -162,3 +188,20 @@ async def ready():
             status_code=503,
             content={"status": "not ready", "error": str(e)},
         )
+
+
+@app.websocket("/ws/{thread_id}")
+async def websocket_endpoint(websocket: WebSocket, thread_id: str):
+    await connect_websocket(websocket, thread_id)
+    try:
+        # 保持连接不断开，直到客户端主动断开
+        while True:
+            msg = await websocket.receive_text()
+            if msg == "ping":
+                await websocket.send_json({"type": "tong"})
+    except WebSocketDisconnect:
+        # 客户端断开，清理连接
+        disconnect_websocket(websocket, thread_id)
+    except Exception as e:
+        disconnect_websocket(websocket, thread_id)
+        print(f"⚠️ 异常断开清理: {thread_id}, {e}")

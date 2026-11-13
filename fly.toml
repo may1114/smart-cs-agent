@@ -28,3 +28,5 @@ primary_region = 'sin'
   LANGSMITH_PROJECT = "smart-cs-agent"
   LANGSMITH_ENDPOINT = "https://api.smith.langchain.com"
   LANGSMITH_TRACING = "true"
+  ECOMMERCE_API_BASE = "http://127.0.0.1:8000/api/"
+  ECOMMERCE_API_TOKEN= "test-token"

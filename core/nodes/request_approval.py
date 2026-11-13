@@ -1,9 +1,10 @@
+from langchain_core.runnables import RunnableConfig
 from langgraph.types import interrupt
 
 from core.state import AgentState
 
 
-def request_approval(state: AgentState) -> dict:
+def request_approval(state: AgentState, config: RunnableConfig) -> dict:
     """
     高风险补偿需要人工审批。此节点会 interrupt 整个图，
     直到客服后台通过 API 提交审批结果。
@@ -13,13 +14,13 @@ def request_approval(state: AgentState) -> dict:
     """
     comp = state.get("compensation", {})
     plan = comp.get("plan", {})
-
+    thread_id = config.get("configurable", {}).get("thread_id")
     # ===== 图暂停在这里 =====
     # 客服后台恢复时，resume 传入审批结果 dict
     approval = interrupt(
         {
             "type": "compensation_approval",
-            "thread_id": state.get("thread_id"),  # 需要在入口处传入
+            "thread_id": thread_id,  # 需要在入口处传入
             "order_id": state.get("order_id"),
             "user_id": state.get("order_info", {}).get("user_id"),
             "compensation": plan,

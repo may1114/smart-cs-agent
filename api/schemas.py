@@ -50,6 +50,9 @@ class ChatResponse(BaseModel):
         description="是否被中断（等待用户补充信息或等待审批）。"
         "为 True 时 answer 里是追问内容。",
     )
+    wait_for: str = Field(
+        ..., description="中断，是需要用户还是管理员审核恢复，或是别的问题"
+    )
 
 
 # ============================================================

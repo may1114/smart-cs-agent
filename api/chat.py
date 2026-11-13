@@ -18,7 +18,7 @@ from langsmith.run_helpers import get_current_run_tree, traceable
 
 from api.schemas import ChatRequest, ChatResponse
 from core.graph import build_graph
-from memory.checkpointer import get_checkpointer, register_active_thread
+from memory.checkpointer import get_checkpointer
 
 logger = logging.getLogger(__name__)
 
@@ -151,7 +151,7 @@ async def chat_endpoint(req: ChatRequest):
         logger.debug(f"获取 state 失败（可能是新对话）: {e}")
 
     # ---- 注册活跃会话（供 notifier 监听）----
-    await register_active_thread(thread_id)
+    # await register_active_thread(thread_id)
 
     # ---- 执行图 ----
     try:
@@ -172,17 +172,26 @@ async def chat_endpoint(req: ChatRequest):
         payload = (
             interrupt_obj.value if hasattr(interrupt_obj, "value") else interrupt_obj
         )
-        if (
-            isinstance(payload, dict)
-            and "question" in payload
-            and payload.get("type") == "need_order_id"
-        ):
+        if isinstance(payload, dict):
+            interrupt_type = payload.get("type")
+            if interrupt_type == "need_order_id":
+                question = payload.get("question", "请提供您的订单号。")
+                wait_for = "user_input"
+            elif interrupt_type == "compensation_approval":
+                question = (
+                    "您的补偿申请需要人工审核，系统已提交工单，请耐心等待客服处理。"
+                )
+                wait_for = "admin_approve"
+            else:
+                question = "系统正在处理中，请稍候。"
+                wait_for = "other_error"
             return ChatResponse(
-                answer=payload["question"],
+                answer=question,
                 thread_id=thread_id,
                 run_id=run_id,
                 needs_human=False,
                 interrupted=True,
+                wait_for=wait_for,
             )
 
     return ChatResponse(
@@ -191,4 +200,5 @@ async def chat_endpoint(req: ChatRequest):
         run_id=run_id,
         needs_human=result.get("needs_human", False),
         interrupted=False,
+        wait_for="",
     )

@@ -20,20 +20,14 @@ from api.chat import _get_graph
 from api.schemas import (
     ApprovalDecision,
     ApprovalResponse,
-    PendingApprovalItem,
-    PendingApprovalListResponse,
 )
-from memory.checkpointer import (
-    delete_pending_approval,
-    list_pending_approvals,
-    unregister_active_thread,
-)
+from api.ws_manager import send_to_client
 
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 
-ADMIN_SECRET_TOKEN = "your-super-secret-admin-token"
+ADMIN_SECRET_TOKEN = "test-admin-token"
 
 
 async def verify_admin(x_admin_token: str = Header(default=None)):
@@ -53,40 +47,6 @@ async def verify_admin(x_admin_token: str = Header(default=None)):
 
 
 # ============================================================
-# 待审批列表
-# ============================================================
-@router.get("/pending-approvals", response_model=PendingApprovalListResponse)
-async def list_pending():
-    """
-    查询所有待审批的补偿申请。
-
-    客服后台轮询这个接口展示待办列表。
-    """
-    items = list_pending_approvals()
-
-    pending_items = []
-    for item in items:
-        try:
-            pending_items.append(
-                PendingApprovalItem(
-                    thread_id=item.get("thread_id", ""),
-                    order_id=item.get("order_id", ""),
-                    user_id=item.get("user_id"),
-                    compensation=item.get("compensation", {}),
-                    reason=item.get("reason", ""),
-                    urgency=item.get("urgency", "medium"),
-                )
-            )
-        except Exception as e:
-            logger.warning(f"跳过格式错误的待办项: {e}")
-
-    return PendingApprovalListResponse(
-        pending=pending_items,
-        count=len(pending_items),
-    )
-
-
-# ============================================================
 # 提交审批结果
 # ============================================================
 @router.post("/approve/{thread_id}", response_model=ApprovalResponse)
@@ -100,7 +60,7 @@ async def approve(
     1. 校验该 thread 是否真的处于等待审批状态
     2. 用 Command(resume=审批结果) 恢复图执行
     3. 图会继续走 issue_compensation 或 generate_reply
-    4. 清理待办表
+
 
     参数:
         thread_id: 会话 ID（从待办列表里拿）
@@ -120,7 +80,7 @@ async def approve(
     except Exception:
         raise HTTPException(404, f"会话不存在: {thread_id}")
 
-    if not state.next:
+    if not (state.next and any(task.interrupts for task in state.tasks)):
         raise HTTPException(400, "该会话不在等待审批状态")
 
     # 检查 interrupt 类型是否是补偿审批
@@ -156,14 +116,14 @@ async def approve(
     except Exception as e:
         logger.error(f"恢复图执行失败: {e}", exc_info=True)
         raise HTTPException(500, f"审批处理失败: {e!s}")
-
-    # ---- Step 3: 清理待办表和活跃会话 ----
-    delete_pending_approval(thread_id)
-    unregister_active_thread(thread_id)
+    final_answer = result.get("final_answer")
+    await send_to_client(
+        thread_id, {"type": "approval_complete", "answer": final_answer}
+    )
 
     return ApprovalResponse(
         status="ok",
-        final_answer=result.get("final_answer"),
+        final_answer=final_answer,
         compensation_result=result.get("compensation_result"),
         message=f"审批{'通过' if decision.approved else '拒绝'}，已处理完成",
     )

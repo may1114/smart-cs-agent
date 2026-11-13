@@ -11,7 +11,9 @@ Redis Checkpointer 封装。
 import logging
 from functools import lru_cache
 
+import fakeredis.aioredis
 import redis.asyncio as aioredis
+from langgraph.checkpoint.memory import MemorySaver
 from langgraph.checkpoint.redis.aio import AsyncRedisSaver
 
 from config.settings import settings
@@ -35,13 +37,17 @@ def get_redis_client() -> aioredis.Redis:
     返回:
         redis.Redis 实例（decode_responses=True 让返回值是 str 而非 bytes）
     """
-    logger.info(f"连接 Redis: {settings.redis_url}")
-    client = aioredis.from_url(
-        settings.redis_url,
-        decode_responses=True,
-        socket_timeout=5,
-        socket_connect_timeout=5,
-    )
+    logger.info(f"拿环境变量：{settings.use_fake_redis}")
+    if settings.use_fake_redis:
+        logger.info("fakeRedis======")
+        client = fakeredis.aioredis.FakeRedis(decode_responses=True)
+    else:
+        client = aioredis.from_url(
+            settings.redis_url,
+            decode_responses=True,
+            socket_timeout=5,
+            socket_connect_timeout=5,
+        )
 
     logger.info("Redis 连接成功")
     return client
@@ -168,7 +174,7 @@ async def clear_all_checkpoints() -> None:
 # LangGraph Checkpointer（用于 interrupt 状态持久化）
 # ============================================================
 @lru_cache(maxsize=1)
-def get_checkpointer() -> AsyncRedisSaver:
+def get_checkpointer():
     """
     获取 LangGraph 的 Redis Checkpointer（单例）。
 
@@ -179,9 +185,7 @@ def get_checkpointer() -> AsyncRedisSaver:
         RedisSaver 实例
     """
     logger.info("初始化 Redis Checkpointer")
-    checkpointer = AsyncRedisSaver(settings.redis_url)
-    # 初始化 Redis 中的索引结构（LangGraph 需要建一些索引）
-    # 首次运行时执行，之后是幂等的
-
-    logger.info("Checkpointer 初始化完成")
-    return checkpointer
+    if settings.use_fake_redis:
+        return MemorySaver()
+    else:
+        return AsyncRedisSaver(settings.redis_url)

@@ -32,7 +32,7 @@ class Settings(BaseSettings):
 
     # ---- 基础设施 ----
     redis_url: str = "redis://localhost:6379"
-    qdrant_url: str = "http://localhost:6333"
+    use_fake_redis: bool = False
 
     # ---- 业务参数 ----
     auto_approve_threshold: int = 10

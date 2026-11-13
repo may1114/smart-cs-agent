@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 
 
 class CompensationEngine:
@@ -20,14 +20,24 @@ class CompensationEngine:
         },
     }
 
+    def make_aware(self, dt_str: str) -> datetime:
+        """将时间字符串解析为带时区的 datetime 对象"""
+        if not dt_str:
+            return None
+        dt = datetime.fromisoformat(dt_str)
+        if dt.tzinfo is None:
+            # 如果没有时区，默认按 UTC 处理（或者 Asia/Shanghai）
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt
+
     def evaluate(self, order_info: dict, logistics_info: dict) -> dict | None:
         """
         根据订单和物流信息，判断是否应该补偿以及补偿方案。
         返回 None 表示不需要补偿，否则返回补偿方案。
         """
-        now = datetime.now()
+        now = datetime.now(timezone.utc)
         if order_info and order_info.get("status") and order_info["status"] == "paid":
-            paid_time = datetime.fromisoformat(order_info["paid_at"])
+            paid_time = self.make_aware(order_info.get("paid_at", ""))
             diff_sec = int((now - paid_time).total_seconds())
             if diff_sec > self.RULE["no_shipping_hours"] * 3600:
                 return {

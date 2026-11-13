@@ -1,5 +1,3 @@
-import time
-
 import httpx
 from langchain.tools import tool
 
@@ -26,7 +24,7 @@ def issue_coupon(
     """
     try:
         resp = httpx.post(
-            f"{settings.ecommerce_api_base}/compensations/coupons",
+            f"{settings.ecommerce_api_base}/compensations/coupons/",
             json={
                 "user_id": user_id,
                 "order_id": order_id,
@@ -34,7 +32,6 @@ def issue_coupon(
                 "value": value,
                 "reason": reason,
                 "operator": "agent_auto",  # 审计标识：来源是 Agent 自动发放
-                "request_id": f"agent_{order_id}_{int(time.time())}",  # 幂等键
             },
             headers={"Authorization": f"Bearer {settings.ecommerce_api_token}"},
             timeout=10.0,

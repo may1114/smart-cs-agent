@@ -5,8 +5,8 @@
 
 """
 
+from business.compensation import CompensationEngine
 from core.state import AgentState
-from tools.compensation_tools import compensation_query
 
 
 def make_decision(state: AgentState) -> dict:
@@ -14,22 +14,20 @@ def make_decision(state: AgentState) -> dict:
     order_info = state.get("order_info", {})
     logistics_info = state.get("logistics_info", {})
     if intent in ["order_inquiry", "refund", "logistics"]:
-        state["compensation"] = compensation_query.invoke(
-            {"order_info": order_info, "logistics_info": logistics_info}
-        )
-    compensation = state.get("compensation", None)
-    if compensation:
-        auto_approve = compensation.get("auto_approve", True)
-        return {
-            "action": "compensate",
-            "compensation": compensation,
-            "needs_approval": not auto_approve,
-            "needs_human": False,
-        }
-    else:
-        return {
-            "action": "reply",
-            "compensation": None,
-            "needs_approval": False,
-            "needs_human": False,
-        }
+        engine = CompensationEngine()
+        compensation = engine.evaluate(order_info, logistics_info)
+
+        if compensation:
+            auto_approve = compensation.get("auto_approve", True)
+            return {
+                "action": "compensate",
+                "compensation": compensation,
+                "needs_approval": not auto_approve,
+                "needs_human": False,
+            }
+    return {
+        "action": "reply",
+        "compensation": None,
+        "needs_approval": False,
+        "needs_human": False,
+    }

@@ -3,6 +3,7 @@ from langgraph.graph import END, StateGraph
 from core.nodes.ask_for_order import ask_for_order
 from core.nodes.call_tools import call_tools
 from core.nodes.classify_intent import classify_intent
+from core.nodes.create_need_approve import create_need_approve
 from core.nodes.escalate_to_human import escalate_to_human
 from core.nodes.extract_entities import extract_entities
 from core.nodes.generate_reply import generate_reply
@@ -13,6 +14,7 @@ from core.nodes.retrieve_knowledge import get_knowledge
 from core.routers import (
     route_after_approval,
     route_after_ask,
+    route_after_create_approval,
     route_after_decision,
     route_after_extract,
     route_after_issue_compensation,
@@ -28,6 +30,7 @@ def build_graph():
     workflow.add_node("ask_for_order", ask_for_order)
     workflow.add_node("issue_compensation", issue_compensation)
     workflow.add_node("request_approval", request_approval)
+    workflow.add_node("create_approval_ticket", create_need_approve)
     workflow.add_node("call_tools", call_tools)
     workflow.add_node("retrieve_knowledge", get_knowledge)
     workflow.add_node("make_decision", make_decision)
@@ -56,7 +59,7 @@ def build_graph():
         },
     )
     # --- 工具调用后进入知识库检索 ---
-    workflow.add_edge("call_tools", "retrieve_knowledge")
+    workflow.add_edge("call_tools", "make_decision")
     workflow.add_edge("retrieve_knowledge", "make_decision")
     workflow.add_conditional_edges(
         "make_decision",
@@ -64,9 +67,14 @@ def build_graph():
         {
             "escalate": "escalate",
             "generate_reply": "reply",
-            "request_approval": "request_approval",
+            "create_approval_ticket": "create_approval_ticket",
             "issue_compensation": "issue_compensation",
         },
+    )
+    workflow.add_conditional_edges(
+        "create_approval_ticket",
+        route_after_create_approval,
+        {"request_approval": "request_approval", "generate_reply": "reply"},
     )
     workflow.add_conditional_edges(
         "request_approval",

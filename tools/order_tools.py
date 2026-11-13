@@ -23,7 +23,7 @@ def order_query(order_id: str) -> dict:
     """
     try:
         response = httpx.get(
-            f"{settings.ecommerce_api_base}/orders/{order_id}",
+            f"{settings.ecommerce_api_base}/orders/{order_id}/",
             headers={"Authorization": f"Bearer {settings.ecommerce_api_token}"},
         )
         if response.status_code != 200:

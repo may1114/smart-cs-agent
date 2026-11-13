@@ -43,6 +43,13 @@ def route_after_approval(state: dict) -> str:
     return "generate_reply"
 
 
+def route_after_create_approval(state: dict) -> str:
+    """创建工单之后的路由"""
+    if state.get("compensation"):
+        return "request_approval"
+    return "generate_reply"
+
+
 def route_after_decision(state: dict) -> str:
     """
     make_decision 之后的路由：
@@ -54,7 +61,7 @@ def route_after_decision(state: dict) -> str:
     if state.get("needs_human"):
         return "escalate"
     if state.get("needs_approval"):
-        return "request_approval"
+        return "create_approval_ticket"
     if state.get("compensation"):
         return "issue_compensation"
     return "generate_reply"
