@@ -98,13 +98,18 @@ graph TD
 
 > *注：评估与回归测试已通过 `pytest -m eval` 固化在 CI 流程中，每次修改 Prompt 或检索策略，均会自动触发 LangSmith 跑分，阻断指标下降的合并请求。*
 
-## 🚀 4. 快速开始 (Quick Start)
+## 🚀 4. 模拟操作视频
 
-### 4.1 环境准备
+### 4.1 视频操作链接
+视频链接在项目video文件夹下
+
+## 🚀 5. 快速开始 (Quick Start)
+
+### 5.1 环境准备
 *   Python 3.10+
 *   （可选）Redis：用于持久化 Agent 中断状态，未安装时可通过 Mock 测试核心流程。
 
-### 4.2 安装依赖
+### 5.2 安装依赖
 ```bash
 # 1. 创建并激活虚拟环境
 python -m venv .venv
@@ -113,11 +118,5 @@ source .venv/bin/activate  # Windows 使用 .venv\Scripts\activate
 # 2. 安装生产与测试依赖
 pip install -r requirements.txt
 pip install -r requirements-test.txt
-
-
-## 🚀 5. 模拟操作视频
-
-### 5.1 视频操作链接
-视频链接在项目video文件夹下
 
 
