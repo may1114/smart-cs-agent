@@ -115,6 +115,6 @@ pip install -r requirements.txt
 pip install -r requirements-test.txt
 
 ## 5. 模拟操作视频
-<video src="https://gitee.com/may-11th-a-day-to-remember/smart-cs-agent/blob/main/video/%E6%A8%A1%E6%8B%9F%E7%A4%BA%E4%BE%8B.mp4"></video>
+[模拟查询订单](https://gitee.com/may-11th-a-day-to-remember/smart-cs-agent/blob/main/video/%E6%A8%A1%E6%8B%9F%E7%A4%BA%E4%BE%8B.mp4)
 
 
