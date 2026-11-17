@@ -114,7 +114,10 @@ source .venv/bin/activate  # Windows 使用 .venv\Scripts\activate
 pip install -r requirements.txt
 pip install -r requirements-test.txt
 
-## 5. 模拟操作视频
- 视频链接在项目video文件夹下
+
+## 🚀 5. 模拟操作视频
+
+### 5.1 视频操作链接
+视频链接在项目video文件夹下
 
 
