@@ -123,6 +123,7 @@ graph TD
 
 
 ## 🗺️ 5. 连调AI助手、Smart-cs-agent和mock ERP管理后台遇到的问题
+(AI助手：使用react+next.js构建，Smart-cs-agent:使用fastapi+ langgraph构建，mock ERP管理后台：使用Django)
 1. 原来的smart-cs-agent,由于没有引入独立的业务后台，我通过 Redis 配合后台轮询进程（Notifier），来实现待办事项的暂存和通知。但在实现Mock ERP管理后台，我将业务操作转移到ERP管理后台中，让 Agent 在遇到高风险中断时，主动调用 ERP 系统的 API 生成业务工单。这样，任务管理、状态持久化和人工通知完全交还给了已有的ERP业务系统，Redis 只专注做 LangGraph 的状态机缓存。这大大降低了 AI 系统的耦合度，真正实现了‘AI 作为业务调度中心’的微服务理念。现在smart-cs-agent只负责 AI 的推理、工具调用和断点状态（Checkpoint）的保存,ERP 接管了所有关于“订单”、“物流”以及“审批工单”的持久化存储和后台管理。
 2. smart-cs-agent中删除notifyer.py中的逻辑后，需要调用ERP管理后台生成需要审核的工单，因此我在graph中增加了一个node，用于调用API生成工单，而不是加在原有的interrupt的节点里，因为恢复后，会从节点开头执行，如果调用API的代码写在这里，会再次生成待审核的工单。在新增加的调用API的节点中，生成工单成功后，会进入原来要中断的节点，如果失败，则直接回复。这里使用了Fail-fast（快速失败）机制。如果 HTTP 接口超时或报错，我绝对不允许 Agent 执行 interrupt 挂起，否则会导致系统死锁。当调用API失败后，系统会自动触发降级策略（Fallback），并生成标准化的安抚话术，引导用户转人工。这是为了体现 AI Agent 在商业落地时，安全与合规永远是第一位的。
 4. 在实现 Human-in-the-loop（人工审批）的闭环时，当ERP管理后台审核了工单（选择已批准），会调用smart-cs-agent中的approve接口，让agent恢复，但是前端AI助手并不知道，为了保证实时性并降低服务器压力，我将其重构为 WebSocket 全双工通信。在前端AI助手页面中，当有需要人工审核的挂起时，前端会请求smart-cs-agent建立websocket连接，当Agent的approve接口被调用后，就会向AI助手发送消息，AI助手收到消息后，会将收到的信息发给用户。
