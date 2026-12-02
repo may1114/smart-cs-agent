@@ -11,11 +11,11 @@ This project implements an **Agentic Workflow** that completes the full business
 ## ✨ 2. Core Features & Engineering Highlights
 
 *   **🏗️ Cascading Fallback RAG Pipeline (Cost-Efficient & Anti-Hallucination)**:
-  *  Designed a tiered document parsing architecture to balance cost and quality.
-  *  **Level 1**: Native extraction with a **Quality Gate** (filtering via character noise rate/length).
-  *  **Level 2**: Page-level fallback to OCR with confidence scoring.
-  *  **Level 3**: Selective VLM parsing only for <5% of "hard bone" pages.
-  *  **Anti-Hallucination Guard**: Implemented post-VLM validation (regex entity matching, length constraints). Flagged for human review rather than polluting the vector DB, achieving 100% coverage with near-zero hallucination.
+    *  Designed a tiered document parsing architecture to balance cost and quality.
+    *  **Level 1**: Native extraction with a **Quality Gate** (filtering via character noise rate/length).
+    *  **Level 2**: Page-level fallback to OCR with confidence scoring.
+    *  **Level 3**: Selective VLM parsing only for <5% of "hard bone" pages.
+    *  **Anti-Hallucination Guard**: Implemented post-VLM validation (regex entity matching, length constraints). Flagged for human review rather than polluting the vector DB, achieving 100% coverage with near-zero hallucination.
 *   **🧠 Complex State Machine Orchestration (LangGraph)**: Abandoned linear chains in favor of a Graph-based structure. Supports dynamic routing based on user input (e.g., routing to a Tool Node for order queries, or a RAG Node for maintenance knowledge).
 *   **⏸️ Human-in-the-Loop (HITL)**: Utilized LangGraph's `interrupt` and `Command(resume)` mechanisms to enable asynchronous interruption and resumption for **missing parameters** (e.g., missing order ID) and **high-risk financial approvals** (e.g., issuing >$10 compensation vouchers).
 *   **🔍 Advanced RAG (LlamaIndex)**: Integrated **BM25 + Vector Hybrid Search**, combined with `qwen3-rerank` for secondary re-ranking, significantly improving recall and accuracy.
@@ -124,9 +124,9 @@ The video is located in the project's video folder. The content of the video fea
 1. **Microservice Decoupling**: Initially, the Agent used Redis and a polling notifier for tasks. I refactored it to **delegate business state and persistence to the Mock ERP system**. The Agent only handles AI reasoning, tool calling, and Checkpoint saving. The ERP handles orders, logistics, and approval tickets. This achieves true "AI as a scheduling center" microservice philosophy.
 2. **Fail-fast & Fallback (Deadlock Prevention)**: When calling the ERP API to generate an approval ticket, if the HTTP request times out, the Agent **must not** execute `interrupt` and suspend. Doing so causes a deadlock. I implemented a **Fail-fast** mechanism: if the API fails, it triggers a Fallback strategy, generates a standardized soothing message, and routes to a human agent. Safety and compliance come first in commercial AI.
 3. **WebSocket Reliability & Eviction**:
-  * **Zombie Connections**: Due to React's asynchronous lifecycle, refreshing the page might create a new connection before the old one closes. I implemented **Connection Pool Eviction**: the backend immediately kills the old connection if a new one is detected for the same user.
+    * **Zombie Connections**: Due to React's asynchronous lifecycle, refreshing the page might create a new connection before the old one closes. I implemented **Connection Pool Eviction**: the backend immediately kills the old connection if a new one is detected for the same user.
 
-  * **Heartbeat**: Implemented a 30s heartbeat mechanism combined with backend exception capturing to clean up dead connections caused by network drops, preventing memory leaks.
+    * **Heartbeat**: Implemented a 30s heartbeat mechanism combined with backend exception capturing to clean up dead connections caused by network drops, preventing memory leaks.
 
 ## 🚀 6. Quick Start
 
