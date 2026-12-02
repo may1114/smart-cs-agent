@@ -1,7 +1,7 @@
 # smart-cs-agent
 
 
-> **An Agentic RAG System with Asynchronous Workflows & Human-in-the-Loop **
+> **An Agentic RAG System with Asynchronous Workflows & Human-in-the-Loop**
 > This project elevates traditional RAG from merely "retrieving documents" to "executing business logic". Built with LangGraph and LlamaIndex, it orchestrates a complex customer service agent capable of multi-step reasoning, dynamic tool calling, and asynchronous human approval interruption/resumption.
 
 ## 📌 1. Background & Core Pain Points
