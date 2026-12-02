@@ -1,23 +1,27 @@
 from abc import ABC, abstractmethod
 
-from openai import OpenAI
+from .vlm_parser import VLMParser
 
 
 class BaseFileParse(ABC):
-    def __init__(self, file_path, model_name, model_key, model_url):
+    def __init__(self, file_path, vlm_parser: VLMParser):
         self.file_path = file_path
-        self.model_name = model_name
-        self.model_key = model_key
-        self.model_url = model_url
-        self.model = OpenAI(
-            api_key=self.model_key,
-            base_url=self.model_url,
-        )
+        self.vlm_parser = vlm_parser
+
+    def _guess_hint_type(self, file_path: str) -> str:
+        if (
+            "sop" in file_path.lower()
+            or "手册" in file_path.lower()
+            or "规程" in file_path.lower()
+            or "制度" in file_path.lower()
+        ):
+            return "sop"
+        if "药品" in file_path.lower() or "粮" in file_path.lower():
+            return "product"
+        if "小说" in file_path.lower() or "故事" in file_path.lower():
+            return "novel"
+        return "unknown"
 
     @abstractmethod
     def parse(self):
         """原生解析"""
-
-    @abstractmethod
-    def parse_with_llm(self):
-        """使用LLM解析"""

@@ -1,7 +1,7 @@
 import re
 
 
-class QulityChecker:
+class QualityChecker:
     """
     文档解析质量检查工具类。
     所有方法均为静态方法，直接通过 QualityChecker.xxx() 调用。
@@ -9,7 +9,7 @@ class QulityChecker:
 
     @staticmethod
     def check_text_completeness(
-        text: str, expected_length: int = None
+        text: str, expected_length: int | None = None
     ) -> tuple[bool, float, str]:
         """
         1. 文本完整度：提取文本长度与页面预估字数的比值
@@ -131,3 +131,30 @@ class QulityChecker:
             return False, "文本中存在大量孤立短行，疑似多栏结构被打散"
 
         return True, ""
+
+    @staticmethod
+    def check_all(
+        text: str, hint_type: str = "unknown", expected_length: int | None = None
+    ) -> dict:
+        """
+        检查所有质量指标
+        """
+
+        _is_pass, _, desc = QualityChecker.check_text_completeness(
+            text, expected_length
+        )
+        if not _is_pass:
+            return {"is_passed": False, "failed_reasons": [desc]}
+        _is_pass, _, desc = QualityChecker.check_garbled_rate(text)
+        if not _is_pass:
+            return {"is_passed": False, "failed_reasons": [desc]}
+        _is_pass, desc = QualityChecker.check_table_accuracy(text)
+        if not _is_pass:
+            return {"is_passed": False, "failed_reasons": [desc]}
+        _is_pass, desc = QualityChecker.check_reading_order(text)
+        if not _is_pass:
+            return {"is_passed": False, "failed_reasons": [desc]}
+        _is_pass, _, desc = QualityChecker.check_heading_hierarchy(text)
+        if hint_type in ["sop", "policy", "manual"] and not _is_pass:
+            return {"is_passed": False, "failed_reasons": [desc]}
+        return {"is_passed": True, "failed_reasons": []}

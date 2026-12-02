@@ -1,0 +1,298 @@
+{"raw_text": "## 药品篇", "confidence": 0, "need_upgrade": true}
+{"raw_text": "### 抗体类：", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【国产高免血清】 20元/支", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【百思特血清】 30元/支", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【二联王】 30元/支", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【强力犬康】 30元/支", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【单克隆抗体】 50元/支", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【免疫球蛋白】 40元/支", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【白细胞干扰素】 40元/支", "confidence": 0, "need_upgrade": true}
+{"product_name": "百司特精制五联血清", "indication": "紧急预防和治疗犬传染病(犬瘟热、细小病毒、肝炎、副流感及冠状肠炎)", "spec": "12支/盒", "price": "15元/支", "manufacturer": "军需大学兽医研究所", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"product_name": "国产六联血清", "indication": "紧急预防和治疗犬传染病(犬瘟热、细小病毒、肝炎、副流感及冠状肠炎)", "spec": "10支/盒", "price": "10元/支", "manufacturer": "吉林远东军马研究所", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"product_name": "二联血清", "indication": "治疗细小病毒、犬瘟热", "spec": "5ml/支", "price": "60元/支", "manufacturer": "农业部诊断所", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"product_name": "二联王血清", "indication": "治疗犬瘟热、细小病毒", "spec": "6ml/支", "price": "10元/支", "manufacturer": "军需大学", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"raw_text": "### 疫苗类：", "confidence": 0, "need_upgrade": true}
+{"raw_text": "#### 进口苗：", "confidence": 0, "need_upgrade": true}
+{"product_name": "法国六联", "indication": "预防犬瘟热、细小病毒、传染性肝炎、副流感、冠状病毒及钩端螺旋体", "spec": "20支/盒", "price": "40元/支", "manufacturer": "法国威克公司", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"product_name": "西班牙七联苗", "indication": "预防犬瘟热、细小病毒、传染性肝炎、副流感、冠状病毒及钩端螺旋体、Ⅱ腺病毒", "spec": "10支/盒", "price": "40元/支", "manufacturer": "西班牙博乐公司", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"product_name": "荷兰六联苗", "indication": "预防犬瘟热、细小病毒、传染性肝炎、副流感、冠状病毒及钩端螺旋体", "spec": "10支/盒", "price": "40元/支", "manufacturer": "荷兰英特威公司", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"product_name": "荷兰五联苗", "indication": "预防犬瘟热、细小病毒、传染性肝炎、副流感、冠状病毒", "spec": "10支/盒", "price": "40元/支", "manufacturer": "荷兰", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"product_name": "荷兰小犬二联", "indication": "预防犬瘟热、细小病毒", "spec": "10支/盒", "price": "40元/支", "manufacturer": "荷兰", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"raw_text": "荷兰英特威七联体：预防犬瘟热、细小病毒、传染性肝炎、副流感、冠状病毒及钩端螺旋、狂犬病 50元/支", "confidence": 0, "need_upgrade": true}
+{"product_name": "荷兰英特威犬窝咳苗", "indication": "预防犬成窝咳嗽", "spec": "5支/盒", "price": "45元/支", "category": "", "confidence": 1.0, "extract_mode": "rule_no_manufacturer_mode"}
+{"product_name": "荷兰猫三联", "indication": "预防猫瘟、细小病毒", "spec": "10支/盒", "price": "40元/支", "category": "", "confidence": 1.0, "extract_mode": "rule_no_manufacturer_mode"}
+{"product_name": "荷兰狂犬苗", "indication": "预防狂犬病", "spec": "10支/盒", "price": "30元/支", "category": "", "confidence": 1.0, "extract_mode": "rule_no_manufacturer_mode"}
+{"product_name": "美国富道六联苗", "spec": "25支/盒", "price": "30元/支", "manufacturer": " 美国富道公司", "category": "", "confidence": 1.0, "extract_mode": "rule_short_mode_3"}
+{"product_name": "美国九联苗", "spec": "25支/盒", "price": "40元/支", "manufacturer": " 美国富道公司", "category": "", "confidence": 1.0, "extract_mode": "rule_short_mode_3"}
+{"product_name": "美国五联苗", "spec": "25支/盒", "price": "35元/支", "manufacturer": " 美国富道公司", "category": "", "confidence": 1.0, "extract_mode": "rule_short_mode_3"}
+{"product_name": "美国狂犬苗", "spec": "25支/盒", "price": "35元/支", "manufacturer": " 美国富道公司", "category": "", "confidence": 1.0, "extract_mode": "rule_short_mode_3"}
+{"product_name": "美国猫三联", "spec": "25支/盒", "price": "35元/支", "manufacturer": " 美国富道公司", "category": "", "confidence": 1.0, "extract_mode": "rule_short_mode_3"}
+{"product_name": "百司特六联苗", "indication": "预防狂犬病、犬瘟热、细小病毒、传染性肝炎、副流感、冠状病毒", "spec": "12支/盒", "price": "15元/支", "manufacturer": "军需大学兽医研究所", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"raw_text": "#### 国产苗：", "confidence": 0, "need_upgrade": true}
+{"product_name": "国产五联苗", "indication": "紧急预防和治疗犬传染病(犬瘟热、细小病毒、肝炎、副流感及冠状肠炎", "spec": "12支/盒", "price": "10元/支", "manufacturer": "西安第四军需大学", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"product_name": "国产六联苗", "indication": "预防狂犬病、犬瘟热、细小病毒、传染性肝炎、副流感、冠状病毒", "spec": "10支/盒", "price": "10元/支", "manufacturer": "吉林远东军马研究所", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"raw_text": "### 其他药品", "confidence": 0, "need_upgrade": true}
+{"product_name": "犬佳生命源", "indication": "治疗犬瘟热、犬细小病毒等各种病毒及细菌感染", "spec": "20ml/支", "price": "25元/支", "manufacturer": "军需大学兽医研究所", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"product_name": "免疫球蛋白", "indication": "用于犬传染病的紧急治疗预防", "spec": "10支/盒", "price": "65元/盒", "manufacturer": "西安第四军需大学", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"product_name": "犬细小病毒单克隆", "indication": "治疗和预防细小病毒", "spec": "5ml/瓶", "price": "50元/支", "manufacturer": "农业部诊断所", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"product_name": "犬瘟热单克隆", "indication": "治疗预防犬瘟热", "spec": "5ml/支", "price": "50元/支", "manufacturer": "农业部诊断所", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"product_name": "牧特灵", "indication": "消炎抗菌药，专治上呼吸道疾病", "spec": "100ml/瓶", "price": "380元/瓶", "manufacturer": "法国威克", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"product_name": "保得胜", "indication": "消炎抗菌药，专治上呼吸道疾病", "spec": "100ml/瓶", "price": "380元/瓶", "manufacturer": "法国威克", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"product_name": "拜有利", "indication": "消炎抗菌药，专治上呼吸道疾病", "spec": "100ml/瓶", "price": "200元/瓶", "manufacturer": "拜耳公司", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"product_name": "营养膏", "price": "80元/支", "manufacturer": "法国威克", "category": "", "confidence": 1.0, "extract_mode": "rule_short_mode_1"}
+{"raw_text": "何康达驱虫片：500片/瓶 3元/片 法国威克", "confidence": 0, "need_upgrade": true}
+{"product_name": "仁德强力咳喘灵口服液", "indication": "镇咳祛痰，降气平喘，清热解毒，利喉散结，消肿止痛等，用于各种上、下呼吸道感染", "spec": "10支/盒", "price": "60元/盒", "manufacturer": "中美合资河北仁德", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"product_name": "抗犬瘟1号", "indication": "紧急预防治疗犬瘟热，冻干制剂", "spec": "12支/盒", "price": "10元/支", "manufacturer": "公 安 部南京警犬基地", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"product_name": "定位排便", "indication": "诱导宠物定点排便", "spec": "50ml/瓶", "price": "10元/支", "manufacturer": "公 安 部南京警犬基", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"product_name": "宠物滴耳油", "indication": "治疗中耳炎、耳痒螨", "spec": "50ml/瓶", "price": "10元/支", "manufacturer": "公 安 部南京警犬基地", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"product_name": "宠物洗眼液", "indication": "治疗宠物眼结结膜充血，发炎眼睑炎，角膜炎，沙眼等，也可用于保护眼睛", "spec": "50ml/瓶", "price": "10元/支", "manufacturer": "公 安 部南京警犬基地", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"raw_text": "止痒杀螨膏：治疗皮炎、真菌、螨虫等 10元/盒 公 安 部南京警犬基地", "confidence": 0, "need_upgrade": true}
+{"raw_text": "唐草杀螨膏：用于犬、猫、狐狸等皮肤红色丘疹、红斑、螨虫等 10元/瓶 辽宁营口天王制药厂", "confidence": 0, "need_upgrade": true}
+{"product_name": "复方桔皮素乙酰脂浇泼剂", "indication": "治疗皮肤病和真菌病有特效，治疗或预防皮肤双痒、脱毛、皮炎疥癣，同时可驱除肠道线虫", "spec": "100ml/瓶", "price": "25元/瓶", "manufacturer": "军需大学兽医研究所", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"product_name": "886癣螨净擦剂", "indication": "治疗因螨虫真菌引起的各类皮炎，详见说明书", "spec": "100ml/瓶", "price": "15元/支", "manufacturer": "军需大学兽医研究所", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"product_name": "887癣螨净擦剂", "indication": "治疗因螨虫、真菌引起的各种顽固性皮肤病，详见说明书", "spec": "100ml/瓶", "price": "15元/支", "manufacturer": "军需大学兽医研究所", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"raw_text": "维迪康(口服)：用于多类动作的多种病毒性腹泻病毒与细菌混合感染性腹泻 20粒/瓶 10瓶/盒、15元/瓶 江西化兴生物工程有限公司", "confidence": 0, "need_upgrade": true}
+{"product_name": "伊维菌素", "indication": "驱除体内外寄生虫。包括蚧螨、虱蚤及肠道线虫", "spec": "5ml/瓶", "price": "8元/支", "manufacturer": "山东齐鲁", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"product_name": "害获灭", "indication": "驱除体内外寄生虫", "spec": "100ml/瓶", "price": "320元/瓶", "manufacturer": "法国", "category": "", "confidence": 1.0, "extract_mode": "rule_full_mode_1"}
+{"raw_text": "血见愁三联：治疗畜禽血便、尿血、咳血、肠胃出血手术，创伤内外出血等详见说明书 5ml/支 10支/盒、20元/盒 江西兽药厂", "confidence": 0, "need_upgrade": true}
+{"raw_text": "安胎片：用于养血安神，孕畜血虚，胎动不安，习惯性流产，劳伤流产或中毒流产诸症 20片/瓶、10瓶/盒 20元/瓶 江西兽药厂", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【呕痢停】8元/支 对宠物拉吐效果很好", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【先锋六号】15元/支 消炎针剂", "confidence": 0, "need_upgrade": true}
+{"product_name": "犬病康", "price": "10元/支", "category": "", "confidence": 1.0, "extract_mode": "rule_short_mode_2"}
+{"raw_text": "【威帮】 7元/支", "confidence": 0, "need_upgrade": true}
+{"raw_text": "治疗犬瘟热继发的各种症状，和力帮合用疗效为单独注射的2-3倍，用于病因不明时的治疗。", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【力帮】 7元/支", "confidence": 0, "need_upgrade": true}
+{"raw_text": "治疗细小病毒继发的各种症状，和威帮合用疗效为单独注射的2-3倍，用于病因不明时的治疗。", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【猫犬灵】 7元/支", "confidence": 0, "need_upgrade": true}
+{"raw_text": "宠物拉吐消炎（宠物百病消和猫犬灵混合注射对宠物止拉吐有奇效）", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【宠物百病消】 7元/支", "confidence": 0, "need_upgrade": true}
+{"raw_text": "宠物拉吐消炎（宠物百病消和猫犬灵混合注射对宠物止拉吐有奇效）", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【清开灵注射液】 7元/支 抗病毒退烧解热", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【普康素】 12元/支", "confidence": 0, "need_upgrade": true}
+{"raw_text": "主治:急慢性呼吸道感染，胃肠炎，胸（腹）膜炎，秘尿道感染以及细小病毒病,犬瘟热等病毒病的继发感染.", "confidence": 0, "need_upgrade": true}
+{"raw_text": "用法：2-3公斤体重的犬猫，每次口服一瓶.每日2-3次.连用3天.也可注射用.每瓶以2-4毫升注射用水充分溶解,一次注射一瓶，每日2次连用3天.\"", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【宠物康】7元/支 治疗犬瘟热前期的各种症状", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【犬瘟灭】7元/支 效果很好的治疗犬瘟热的针剂", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【止血敏】5元/支 止血，常用于细小病毒血痢", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【肾上腺素】5元/支 宠物针剂过敏的急救药物", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【羚羊角注射液】 12元/支", "confidence": 0, "need_upgrade": true}
+{"raw_text": "用于止癫痫，抽风，常用于犬瘟热晚期的抽风症状", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【口服补液盐】 20元/袋", "confidence": 0, "need_upgrade": true}
+{"raw_text": "补充水分,电解质和营养,调节酸碱平衡,增重促长,提高免疫力和抗病力.用于脱水，腹泻，中毒，应激综合症及各种疾病的补液.用法：每5克加温开水200-300毫升，饮喝，灌服或灌肠.每公斤体重50-100毫升.狗用；1袋加12斤水，让其自由饮服.建议宠物的主人日常必备，给宠物长期引用", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【维迪康】 2元一粒", "confidence": 0, "need_upgrade": true}
+{"raw_text": "口服药，主治各种病毒性细菌性肠炎，对宠物拉肚子有奇效，无毒副作用", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【886】 20元/瓶", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【887】 20元/瓶", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【除癣螨乳剂】 每50毫升25元", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【皮炎灵】 30元/瓶 治疗各种皮肤病。", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【宝露干洗粉】 500克 45元/瓶", "confidence": 0, "need_upgrade": true}
+{"raw_text": "可以给狗狗干洗毛发，防止湿洗宠物伤风感冒，没有打过疫苗的狗狗用最合适。", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【宠物杀虫止痒喷剂】 450毫升 80元/瓶", "confidence": 0, "need_upgrade": true}
+{"raw_text": "杀螨灭虱效果好，喷喷就行更方便，福莱恩100毫升也要几百块，这个很实惠哦", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【伊维菌素国产】 12元/支 1毫升/支", "confidence": 0, "need_upgrade": true}
+{"raw_text": "最好的驱虫针剂，用于防治胃肠道线虫（蛔虫、大形圆线虫、类圆线虫）、肺线虫、肾虫、虱子、疥螨及蝇蛆病等。用量为每公斤0.05-0.1毫升.注：此针剂不适用牧羊犬和斑点犬", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【伊维菌素进口】 12元/支 0.5毫升/支", "confidence": 0, "need_upgrade": true}
+{"raw_text": "最好的驱虫针剂用于防治胃肠道线虫（蛔虫、大形圆线虫、类圆线虫）、肺线虫、肾虫、虱子、疥螨及蝇蛆病等。用量为每公斤0.05-0.1毫升.注：此针剂不适用牧羊犬和斑点犬", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【澳洲和康达驱虫】 7元一粒", "confidence": 0, "need_upgrade": true}
+{"raw_text": "很不错的口服驱虫药，苏格兰牧羊犬可以服用。驱除体内扁虫，蛔虫及钩虫。", "confidence": 0, "need_upgrade": true}
+{"raw_text": "用法：每5公斤体重服一片，空腹或给少许食物同服，或打碎混合食物内同服，虫患严重可十天后再服一次。", "confidence": 0, "need_upgrade": true}
+{"raw_text": "幼犬：在幼犬第4、8、12星期一次，以后每三个月服一次。", "confidence": 0, "need_upgrade": true}
+{"raw_text": "幼猫：在猫龄6、8、12星期服一次，以后美三个月服一次。", "confidence": 0, "need_upgrade": true}
+{"raw_text": "繁殖用犬猫：在怀孕及哺乳期每隔三至四星期服一次，或依兽医指示，不可过量。", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【左旋米唑】 1元1粒（共100粒）", "confidence": 0, "need_upgrade": true}
+{"raw_text": "【环境消毒】 25元元/瓶", "confidence": 0, "need_upgrade": true}
+{"raw_text": "#### 狗粮篇：", "confidence": 0, "need_upgrade": true}
+{"raw_text": "价格有偏差，仅供参考哦，整理的好累哦，给点掌声哦~~~HOHO", "confidence": 0, "need_upgrade": true}
+{"raw_text": "忙起来还是要考虑给狗狗们喂狗粮地", "confidence": 0, "need_upgrade": true}
+{"raw_text": "品种  规格  重量  成犬  幼犬  价格一", "confidence": 0, "need_upgrade": true}
+{"raw_text": "爱慕思  爱慕思1-12月幼犬粮  20KG    √  550", "confidence": 0, "need_upgrade": true}
+{"raw_text": "爱慕思优卡幼犬狗粮  3KG    √  130", "confidence": 0, "need_upgrade": true}
+{"raw_text": "爱慕思优卡高级成犬狗粮  3KG  √    125", "confidence": 0, "need_upgrade": true}
+{"raw_text": "爱慕思优卡成犬狗粮  1.8KG  √    80", "confidence": 0, "need_upgrade": true}
+{"raw_text": "皇家  皇家A3全犬种幼犬狗粮  10KG    √  165", "confidence": 0, "need_upgrade": true}
+{"raw_text": "皇家狗粮大型幼犬  AGR32/15KG/4KG    √  420", "confidence": 0, "need_upgrade": true}
+{"raw_text": "皇家A3幼犬狗粮  10KG    √  175", "confidence": 0, "need_upgrade": true}
+{"raw_text": "皇家A3幼犬狗粮  20KG    √  280(送疫苗)", "confidence": 0, "need_upgrade": true}
+{"raw_text": "皇家A3狗粮  10KG  √    185", "confidence": 0, "need_upgrade": true}
+{"raw_text": "皇家狗粮大型成犬  GR26/15kg  √    400", "confidence": 0, "need_upgrade": true}
+{"raw_text": "法国皇家全型犬狗粮    20KG  √    275", "confidence": 0, "need_upgrade": true}
+{"raw_text": "皇家CC狗粮  10KG  √    190", "confidence": 0, "need_upgrade": true}
+{"raw_text": "皇家狗奶粉  400G  √    130", "confidence": 0, "need_upgrade": true}
+{"raw_text": "冠能  冠能幼犬狗粮  1.8KG    √  75", "confidence": 0, "need_upgrade": true}
+{"raw_text": "冠能大型犬幼犬狗粮  17KG    √  420", "confidence": 0, "need_upgrade": true}
+{"raw_text": "普瑞纳冠能幼犬狗粮鸡肉+米饭  17kg    √  400", "confidence": 0, "need_upgrade": true}
+{"raw_text": "冠能成犬狗粮  1.8KG  √    70", "confidence": 0, "need_upgrade": true}
+{"raw_text": "冠能成犬鸡肉大米配方狗粮  17KG  √    385", "confidence": 0, "need_upgrade": true}
+{"raw_text": "普瑞纳雀巢冠能赛犬狗粮  17KG  √    410", "confidence": 0, "need_upgrade": true}
+{"raw_text": "康多乐  雀巢普瑞纳康多乐幼犬狗粮  19KG    √  260", "confidence": 0, "need_upgrade": true}
+{"raw_text": "雀巢普瑞纳康多乐高蛋白幼犬狗粮  20KG    √  260", "confidence": 0, "need_upgrade": true}
+{"raw_text": "康多乐成犬狗粮  19KG  √    240", "confidence": 0, "need_upgrade": true}
+{"raw_text": "希尔斯  希尔斯狗粮--幼犬(标准粒装)  5磅    √  130", "confidence": 0, "need_upgrade": true}
+{"raw_text": "希尔斯狗粮--幼犬(标准粒装)  40磅    √  700", "confidence": 0, "need_upgrade": true}
+{"raw_text": "希尔斯狗粮--幼犬(羊饭)  5磅    √  150", "confidence": 0, "need_upgrade": true}
+{"raw_text": "希尔斯狗粮--幼犬(羊饭)  40磅    √  770", "confidence": 0, "need_upgrade": true}
+{"raw_text": "澳维加  澳维加幼犬狗粮  10kg    √  300", "confidence": 0, "need_upgrade": true}
+{"raw_text": "澳维加羊肉米饭狗粮  10kg    √  325", "confidence": 0, "need_upgrade": true}
+{"raw_text": "澳洲澳维加幼犬羊米狗粮  10kg    √  235", "confidence": 0, "need_upgrade": true}
+{"raw_text": "澳维加羊肉米饭狗粮  10kg  √    230", "confidence": 0, "need_upgrade": true}
+{"raw_text": "诺瑞  诺瑞幼犬狗粮  20KG    √  240", "confidence": 0, "need_upgrade": true}
+{"raw_text": "诺瑞成犬鸡肉味狗粮  20kg  √    170", "confidence": 0, "need_upgrade": true}
+{"raw_text": "诺瑞成犬狗粮  20KG  √    210", "confidence": 0, "need_upgrade": true}
+{"raw_text": "比瑞吉  比瑞吉狗粮幼犬（钙奶）  10kg    √  168", "confidence": 0, "need_upgrade": true}
+{"raw_text": "比瑞吉幼犬狗粮  10kg    √  150", "confidence": 0, "need_upgrade": true}
+{"raw_text": "狗粮成犬（鸡肉香米、牛肉青蔬）  10kg  √    148", "confidence": 0, "need_upgrade": true}
+{"raw_text": "贵族  羊肉，鸡肉高级成犬粮  8KG      200元", "confidence": 0, "need_upgrade": true}
+{"raw_text": "羊肉，鸡肉高级幼犬粮  8KG      210", "confidence": 0, "need_upgrade": true}
+{"raw_text": "成犬粮  15KG      280元", "confidence": 0, "need_upgrade": true}
+{"raw_text": "高级幼犬粮  1KG      40元", "confidence": 0, "need_upgrade": true}
+{"raw_text": "高级幼犬粮  2KG      74元", "confidence": 0, "need_upgrade": true}
+{"raw_text": "Canidae  Canidae全犬期干狗粮  40磅  √    570", "confidence": 0, "need_upgrade": true}
+{"raw_text": "好主人  好主人狗粮  10KG    √  100", "confidence": 0, "need_upgrade": true}
+{"raw_text": "宝路  宝路狗粮  10KG  √    108", "confidence": 0, "need_upgrade": true}
+{"raw_text": "美国SIR JOHN'S  强壮ACTIVE FORMULA装成犬狗粮  22.68KG  √    450", "confidence": 0, "need_upgrade": true}
+{"raw_text": "凌采加洲天然  成犬或者幼犬粮  20磅      420", "confidence": 0, "need_upgrade": true}
+{"raw_text": "#### 营养品篇：", "confidence": 0, "need_upgrade": true}
+{"raw_text": "规格  重量  成犬  幼犬  价格一  价格二", "confidence": 0, "need_upgrade": true}
+{"raw_text": "美约维他宝        146", "confidence": 0, "need_upgrade": true}
+{"raw_text": "天然宝NaturVet酵母大蒜丸  100颗      48", "confidence": 0, "need_upgrade": true}
+{"raw_text": "天然宝NaturVet酵母大蒜丸  500颗      130", "confidence": 0, "need_upgrade": true}
+{"raw_text": "NaturVet维他命营养海藻粉  1磅      150", "confidence": 0, "need_upgrade": true}
+{"raw_text": "瑞士汽巴100  6粒      10/粒  45", "confidence": 0, "need_upgrade": true}
+{"raw_text": "瑞士汽巴500  4粒      18/粒  63", "confidence": 0, "need_upgrade": true}
+{"raw_text": "荷兰威霸大力钙  500G      75", "confidence": 0, "need_upgrade": true}
+{"raw_text": "天然宝NaturVet维他命营养美毛粉  14安士(395.5克)      165", "confidence": 0, "need_upgrade": true}
+{"raw_text": "美国IN营养品        110元", "confidence": 0, "need_upgrade": true}
+{"raw_text": "医仕高puppyvite犬猫综合营养膏        75", "confidence": 0, "need_upgrade": true}
+{"raw_text": "可鲁宠物除味护理剂  200ml      26", "confidence": 0, "need_upgrade": true}
+{"raw_text": "发育宝-s  150G      59.9", "confidence": 0, "need_upgrade": true}
+{"raw_text": "200G      100  78", "confidence": 0, "need_upgrade": true}
+{"raw_text": "500G      170", "confidence": 0, "need_upgrade": true}
+{"raw_text": "钙胃能-散  300G      59.9", "confidence": 0, "need_upgrade": true}
+{"raw_text": "450      100  80", "confidence": 0, "need_upgrade": true}
+{"raw_text": "百畜服宁  100片      300", "confidence": 0, "need_upgrade": true}
+{"raw_text": "必灭菌  220ml      140", "confidence": 0, "need_upgrade": true}
+{"raw_text": "钙酶片  100片      36", "confidence": 0, "need_upgrade": true}
+{"raw_text": "进口D-DOG美毛粉  400G      80", "confidence": 0, "need_upgrade": true}
+{"raw_text": "D-DOG多维乳清宠物奶粉（荷兰进口原料）  400G      100", "confidence": 0, "need_upgrade": true}
+{"raw_text": "#### 洗浴篇：", "confidence": 0, "need_upgrade": true}
+{"raw_text": "规格  重量  成犬  幼犬  价格一", "confidence": 0, "need_upgrade": true}
+{"raw_text": "Simple Solution消毒清洁剂  945ml      150", "confidence": 0, "need_upgrade": true}
+{"raw_text": "Simple Solution幼犬无泪香波  470ml    √  75", "confidence": 0, "need_upgrade": true}
+{"raw_text": "Simple Solution宠物护发香波  470ml      75", "confidence": 0, "need_upgrade": true}
+{"raw_text": "Simple Solution宠物禁区喷剂  395ml      98", "confidence": 0, "need_upgrade": true}
+{"raw_text": "Simple Solution宠物防脱毛洗液  470ml      98", "confidence": 0, "need_upgrade": true}
+{"raw_text": "Simple Solution宠物除臭香波  470ml      75", "confidence": 0, "need_upgrade": true}
+{"raw_text": "韩国宠物用品第一品牌HELLO DOGGY牌狗狗牙刷套装        75", "confidence": 0, "need_upgrade": true}
+{"raw_text": "澳洲AROSTOPET药性洗毛精  500ml      93", "confidence": 0, "need_upgrade": true}
+{"raw_text": "超浓缩除味剂  236ml      75", "confidence": 0, "need_upgrade": true}
+{"raw_text": "洗液  472ml      95", "confidence": 0, "need_upgrade": true}
+{"raw_text": "洗耳液  118ml      90", "confidence": 0, "need_upgrade": true}
+{"raw_text": "香身咋哩  170ml      120", "confidence": 0, "need_upgrade": true}
+{"raw_text": "沃克先生【幼犬洗液】  472ml    √  80", "confidence": 0, "need_upgrade": true}
+{"raw_text": "沃克先生【除虱灭蚤洗液】  472ml      80", "confidence": 0, "need_upgrade": true}
+{"raw_text": "沃克先生【皮肤病洗液】  472ml      80", "confidence": 0, "need_upgrade": true}
+{"raw_text": "Hartz 洗毛水        63", "confidence": 0, "need_upgrade": true}
+{"raw_text": "Hartz药用洗毛水        80", "confidence": 0, "need_upgrade": true}
+{"raw_text": "宠物洗眼液  50ml      14", "confidence": 0, "need_upgrade": true}
+{"raw_text": "#### 爱犬药品大全", "confidence": 0, "need_upgrade": true}
+{"raw_text": "注：详细用法请向相关药局或者兽医请教！", "confidence": 0, "need_upgrade": true}
+{"raw_text": "氨苯磺胺：各种感染创，中耳炎 粉剂撤布于创面", "confidence": 0, "need_upgrade": true}
+{"raw_text": "磺胺二甲嘧啶(SM2)：肺炎，出血性败血症，肠炎菌痢，子宫内膜炎，球虫病 50mg／kg(首次)内服或静注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "复方新诺明：咽喉炎，肺炎，肺脓肿，痢疾，子宫炎等 30mg／kg，1次／日，15mg／kg，2次／日，口服或肌注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "呋喃唑酮：肠道感染，球虫病，贾弟虫病等 4——6mg／kg，2次／日，口服，连用3—5日", "confidence": 0, "need_upgrade": true}
+{"raw_text": "呋喃妥因：尿路消毒，泌尿道感染，肾盂炎，膀肮炎，尿道炎，子宫炎及阴道炎 4mg／kg，3次／日口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "青霉素G钠：各种呼吸道感染，子宫炎，各种败血症，菌血症等，钩端螺旋体病 2—4万单位／kg，2次／日肌注或静注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "氨节青霉素：抗菌范围较广，对革兰氏阳性菌及阴性菌均有较强的抗菌作用，适应症同青霉素G 钠 5——10mg／kg，2次／日肌注或静注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "苄星青霉素：长效抗菌 4万／kg，1次／5日，肌注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "土霉素：胃肠道感染，尿路感染，呼吸道感染和皮肤感染 20——35mg／kg，3次／日口服，6mg／kg，肌注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "四环素同土霉素：20mg／kg，3次／日，口服7mg／kg，2次／日，肌注，静注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "红霉素同青霉素：主用于耐药葡萄球菌，及支原体肺炎，子宫炎 112mg／kg，2次／日，口服10mg／kg，2次／日，肌注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "硫酸链霉素：结核病，布氏杆菌病，呼吸道感染，尿路感染，巴氏杆菌，乳房炎，子宫炎，败血症，大肠杆菌性肠炎 25——40mg／kg，2次／日，肌注；1g／次，3次／日，口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "硫酸庆大霉素：各种绿脓杆菌感染，败血症，肺炎，脑膜炎，肠炎及泌尿道感染 42ng／kg，肌注或皮下注射，2次／日；2—4mg／kg，口服，3次／日", "confidence": 0, "need_upgrade": true}
+{"raw_text": "卡那霉素：同链霉素用于葡萄球菌感染，消化道感染，呼吸道感染，泌尿道感染，败血症等 5—10g／kg，2次／日，肌注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "氯霉素：对革兰氏阳性、阴性菌均有抑制作用，对部分衣原体及一些大型病毒也有效，主用于痢疾，脑膜炎及其它感染 lO至35mg／kg，2次／日，肌注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "新霉素B：消化道感染，呼吸道感染及其它抗菌素治疗无效的葡萄球菌感染 20mg／kg，3次／日，口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "林可霉素：葡萄球菌，链球菌，肺炎球菌，厌氧菌等感染 15mg／kg，3次／日，口服10mg／kg，2次／日，肌注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "头孢噻啶：各种细菌性感染及败血症 10mg／kg，2—3次／日，肌注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "制霉菌素：胃肠道及局部皮肤粘膜的真菌性疾病 50万单位／日，分2—3次内服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "两性霉素B：抗深在真菌，用于真菌性肺炎，脑炎，胃肠炎 O.25——O.5mg／kg，3次／周，静注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "灰黄霉素：真菌性皮肤病，癣 20mg／kg，连服2—3周，2次／日", "confidence": 0, "need_upgrade": true}
+{"raw_text": "甲硝唑片：阿米巴病，肠滴虫病，贾弟虫病，厌氧菌感染，子宫炎等 25—5mg／kg，2—3次／日，口服，连用3—5日", "confidence": 0, "need_upgrade": true}
+{"raw_text": "陈皮酊：芳香性健胃药，用于消化不良，积食气胀，食欲不振等 5——lOml／次，口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "稀盐酸：胃酸缺乏引起的消化不良，胃内发酵，食欲不振等 1—2ml／次，口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "胃蛋白酶：仔犬过食及胃蛋白酶缺乏所致的消化不良 0．1——0．2g／次，口服，3次／日，食前服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "胰酶：消化不良，食欲不振，肝、胰疾病引起的消化障碍 0.3 lg／次，口服．3次／日，食前服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "乳酶生：消化不良，肠瞄气，仔犬腹泻，便秘，肠炎 1—2g／次，口服，3次／日，不宜于抗菌药物，吸附剂同服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "干酵母：消化不良，维生素B缺乏症，腹泻，肠胀气等 0.5——4g／次，口服，3次／日", "confidence": 0, "need_upgrade": true}
+{"raw_text": "阿托品：急性腹痛，急性微循环障碍，有机磷中毒，散瞳 11mg／kg，皮下肌注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "胃复安：镇吐，胃胀满，调节胃肠运动，胃酸过多 10——20mg／次，肌注，5一10mg／次、2—3次／日，口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "盐酸阿朴吗啡：催吐 4mg／kg，口服 0.08mg／kg，皮注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "液体石蜡：便秘，润滑泻下 15——40ml．口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "次碳酸钮：胃肠炎，下痢，收敛，止泻，保护粘膜 3——2．Og／次，口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "鞣酸蛋白：胃肠炎，下痢，收敛 O．5——2．08／次，口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "矽炭银：肠炎，胃肠异常发酵，中毒 0．3—28／次，口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "氧化镁乳：便秘 10——15ml／次，口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "氯化铵：气管炎，支气管炎，祛痰 100mg／kg，2次／日，口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "碘化钾：慢性支气管炎 1—2g／次，口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "咳必清：干咳的呼吸道炎症 25—50mg／次，口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "川贝枇杷糖浆：咳嗽 10——20ml／次，口服，2—3次／日", "confidence": 0, "need_upgrade": true}
+{"raw_text": "双氢克尿噻：各类水肿及高血压，利尿 25—50mg／次，口服，1—2次／日", "confidence": 0, "need_upgrade": true}
+{"raw_text": "硫喷妥钠：中枢神经兴奋药中毒，破伤风，脑炎性惊质，麻醉 10一15mg／kg，静注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "氯丙嗪：呕吐，惊厥，癫痫，肌肉痉挛，麻醉，安神，抗休克 4mg／kg／日，口服镇吐2．2mg／kg，肌注麻醉", "confidence": 0, "need_upgrade": true}
+{"raw_text": "朴痫酮：癫痫，痉挛 55mg／kg，1次／日，口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "复麻846针：全身麻醉 O．6——1．5ml／次", "confidence": 0, "need_upgrade": true}
+{"raw_text": "普鲁卡因：局部麻醉 0．5一1％溶液局部注射", "confidence": 0, "need_upgrade": true}
+{"raw_text": "安钠加：全身衰弱，心力衰竭，有松弛平滑肌，利尿，兴奋中枢的作用 0．1——0.5g，肌注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "尼可刹米：呼吸衰竭，中枢性抑制，麻醉药中毒 7．8——31．2mg／kg，静注、肌注及皮下注射", "confidence": 0, "need_upgrade": true}
+{"raw_text": "复方氨基比林：高热不下，肌肉痛，关节痛，风湿痛，神经痛 30——100mg／次，肌注或口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "安乃近：风湿病及发热性疾病 O.3——O．6g／次，皮注或肌注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "消炎痛：风湿性关节炎，类风湿性关节炎等 25——50mg／次，口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "风湿宁：风湿性关节炎，类风湿性关节炎，四肢疼痛 2—4ml／次，肌注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "黄瑞香注射液：风湿病，神经痛，腰炎，肌肉损伤 2—4ml／次，肌注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "地塞米松：感染性和过敏性休克，严重的肾上腺皮质功能减退症，结缔组织病，支气管哮喘 0．25——1mg／kg，静注，肌注，1次／g", "confidence": 0, "need_upgrade": true}
+{"raw_text": "氢化可的松：同地塞米松 0．5——2．0mg／kg，静注,肌注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "强的松龙：同地塞米松 0.5—2.0mg／kg，口服，1次／日", "confidence": 0, "need_upgrade": true}
+{"raw_text": "鱼肝油：维生素A缺乏症，皮肤干燥，角膜软化，夜盲，被毛粗糙，性机能减退，佝偻病，软骨病 0.2mg／kg，1次／日，内服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "复合维生素B：营养不良，消化障碍，厌食，糙皮病，口炎 1—2片／次，2次／日，口服 2—5ml／次，2次／日口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "维生素B2：防治口角炎，舌炎，阴囊炎，结膜炎，脂溢性皮炎等 10—20mg／次，1—2次／日，口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "维生素C：防治坏血病及各种急慢性传染病的辅助治疗 50——100mg／次，l-2次／日，口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "维生素E：维持生殖器官神经系统和横纹肌的正常机能 500mg／日，口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "维生素B12：营养不良，生长发育不良，贫血，神经炎，神经痛 0.025——0.1mg／次，1次／日，肌注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "枸橼酸钠：抗凝血 2.5—4％溶液，每100ml全血中加入10毫升", "confidence": 0, "need_upgrade": true}
+{"raw_text": "扑尔敏：过敏性湿疹，搔痒，呼吸困难 1mg／kg，静注，皮注，2mg／kg，口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "葡萄糖氯化钠：补液，调节电解质平衡 静注，腹腔注，用量及速度视情而定", "confidence": 0, "need_upgrade": true}
+{"raw_text": "复方氯化钠：补充体液及钠、钾、氯离子 静注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "碳酸氢钠：纠正酸中毒 静注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "生理盐水：补充体液，冲洗粘膜 静注，腹腔注，口服，外用", "confidence": 0, "need_upgrade": true}
+{"raw_text": "雌二醇：促进发情，胎衣不下，子宫炎 0．1——1．0mg，肌注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "催产素：催产，子宫炎，子宫蓄脓，催奶 2，5—30单位，肌注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "解磷定：有机磷药物中毒 40mg／kg，缓慢静注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "二琉基丙醇(BAL)：砷、汞、铋、锑、铬、铅、酒石酸锑钾中毒 4mg／kg，1次/4小时，肌注", "confidence": 0, "need_upgrade": true}
+{"raw_text": "蛇药片：毒蛇，毒虫咬伤 8—10片/次，4次/日．口服或局部敷布", "confidence": 0, "need_upgrade": true}
+{"raw_text": "左旋咪唑：蛔虫病，钩虫病，丝虫病 10mg／kg，一次口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "吡喹酮：吸虫病，绦虫病，囊虫病 5——10mg／kg，一次口服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "乙胺嗪：防治犬心丝虫病 60——70mg／kg，口服，连用3—4，周", "confidence": 0, "need_upgrade": true}
+{"raw_text": "氨丙啉：防治球虫病 100——200mg／kg/日，混于饲料或水中连用7一10天", "confidence": 0, "need_upgrade": true}
+{"raw_text": "阿的平：防治滴虫病。贾弟虫病 50—一100mg／kg，2次，／日。连用5—7天，日服", "confidence": 0, "need_upgrade": true}
+{"raw_text": "阿卡普林：防治焦虫病 0．25mg／kg，皮下注射", "confidence": 0, "need_upgrade": true}
+{"raw_text": "咪唑苯脲：防治焦虫病 5mg／kg．肌肉注射", "confidence": 0, "need_upgrade": true}
+{"raw_text": "贝尼尔：防治焦虫病，锥虫病 11mg／kg，肌注，共2次，隔日1次", "confidence": 0, "need_upgrade": true}
+{"raw_text": "阿佛菌素：丝虫病，鞭虫病，肾虫病，婢害，螨害 0．4mg／kg，皮下注射", "confidence": 0, "need_upgrade": true}
+{"raw_text": "晕海宁：晕车，晕船 25——50mg／次，3次／日", "confidence": 0, "need_upgrade": true}
+{"raw_text": "来苏尔：犬舍，用具，排泄物，皮肤等的消毒 5—10％水溶液喷洒或浸泡", "confidence": 0, "need_upgrade": true}
+{"raw_text": "福尔马林：犬舍，用具，排泄物，周围环境的消毒 3－5％水溶液喷酒", "confidence": 0, "need_upgrade": true}
+{"raw_text": "酒精：皮肤、器械消毒及创伤处理 70％水溶液涂擦或浸泡", "confidence": 0, "need_upgrade": true}
+{"raw_text": "碘酊：刨伤处理，脐带消毒，感染性皮肤病的治疗 2－5％溶液涂擦", "confidence": 0, "need_upgrade": true}
+{"raw_text": "新洁尔灭：皮肤消毒，产前消毒，擦洗乳房及阴部 0．5一l‰水溶液擦洗", "confidence": 0, "need_upgrade": true}
+{"raw_text": "高锰酸钾：冲洗创伤、粘膜及阴道 O．1—0．5％水溶液擦洗", "confidence": 0, "need_upgrade": true}
+{"raw_text": "庆大霉素点眼液：角膜炎、结膜炎等眼部疾病 2—3滴／次，3－4次／日，滴入眼内", "confidence": 0, "need_upgrade": true}
+{"raw_text": "氢化可的松点眼液：眼部感染，角膜混浊等 2—3滴／次，3—4次／日", "confidence": 0, "need_upgrade": true}
+{"raw_text": "逐年唑滴眼液：病毒性角膜炎，结膜炎及细菌性结膜炎 1—2滴／次，1—2次／小时", "confidence": 0, "need_upgrade": true}
+{"raw_text": "克霉唑软膏：癣、真菌性皮肤病 2—3次／日，局部涂擦", "confidence": 0, "need_upgrade": true}
+{"raw_text": "去炎松一尿素软膏：过敏性皮肤病，皮炎，湿疹，瘙痒。红斑狼疮，癣 2—3次／日，局部涂布", "confidence": 0, "need_upgrade": true}
+{"raw_text": "醋酸肤轻松软膏：变应性皮肤病，盘状红斑狼疮，脂溢性皮炎 2—3次／日，局部徐布", "confidence": 0, "need_upgrade": true}
+{"raw_text": "硫磺软膏：疥螨性皮肤病 2—3次／日，局部涂布", "confidence": 0, "need_upgrade": true}
+{"raw_text": "氰戍菊酯油：蜱螨病 0.02—0.04％溶液喷洒", "confidence": 0, "need_upgrade": true}
+{"raw_text": "红霉素敦膏：化脓性皮肤感染 局部涂布，一日数次", "confidence": 0, "need_upgrade": true}
+{"raw_text": "抗炎松软膏：过敏性皮炎，接触性皮炎 局部涂布，一日数次", "confidence": 0, "need_upgrade": true}
+{"raw_text": "思密达主治急、慢性腹泻，用于食道，胃、十二指肠疾病引起的相关疼痛症状的辅助治疗，对消化道粘膜有很强的覆盖能力，能提高粘膜屏障对攻击因子的防御功能，并能吸附病原体和毒素，达到止泻作用！", "confidence": 0, "need_upgrade": true}
