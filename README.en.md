@@ -1,5 +1,11 @@
 # smart-cs-agent
 
+<div align="center">
+
+[![lang-中文-red](https://img.shields.io/badge/lang-中文-red.svg)](./README.md)
+[![lang-English-blue](https://img.shields.io/badge/lang-English-blue.svg)](./README.en.md)
+
+</div>
 
 > **An Agentic RAG System with Asynchronous Workflows & Human-in-the-Loop**
 > This project elevates traditional RAG from merely "retrieving documents" to "executing business logic". Built with LangGraph and LlamaIndex, it orchestrates a complex customer service agent capable of multi-step reasoning, dynamic tool calling, and asynchronous human approval interruption/resumption.
