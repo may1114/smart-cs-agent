@@ -1,5 +1,12 @@
 # smart-cs-agent
 
+<div align="center">
+
+[![lang-English-blue](https://img.shields.io/badge/lang-English-blue.svg)](./README.en.md)
+[![lang-中文-red](https://img.shields.io/badge/lang-中文-red.svg)](./README.md)
+
+</div>
+
 #### 介绍
 基于 LangGraph 与 LlamaIndex 构建的 Agentic RAG 智能客服系统。支持多工具路由、Human-in-the-Loop 人工审批中断恢复、混合检索重排及 LangSmith 全链路评估。
 # 🤖 智能客服与技术支持 Agentic RAG 系统
